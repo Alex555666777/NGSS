@@ -121,8 +121,6 @@ article[data-k=parts] .rows b{font-size:21px}
 .nx li::before{content:counter(n);grid-row:1/3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 17px "Inter Tight",Inter;color:#07080b;background:var(--L)}
 .nx li b{font:600 19px Inter;color:#fff}
 .nx li span{font-size:16px;color:var(--mu);margin-top:4px}
-article[data-k=next] .rows{margin-top:44px}
-article[data-k=next] .rows div{grid-template-columns:150px 1fr}
 article[data-k=data] .rows .wmr2{--c:var(--ac)}
 article[data-k=data] .rows .wmr{--c:var(--ac);margin-top:86px;border-top:1px solid var(--ln)}
 article[data-k=data] .rows div{padding:9px 0}
@@ -798,7 +796,6 @@ const partsFx=()=>{const X=[40,263,486,709],h=[],on=rk[0],cell=(g,it,x,y,d)=>h.p
 const [S,T,Pw,A]=PARTS;hd('S',S[1],S[2],X[0],147,.2);S[3].forEach((it,i)=>cell('S',it,X[i%4],i<4?173:301,.25+i*.05));
 hd('T',T[1],T[2],X[0],443,.6);T[3].forEach((it,i)=>cell('T',it,X[i],469,.65+i*.05));hd('I',Pw[1],Pw[2],X[2],443,.6);Pw[3].forEach((it,i)=>cell('I',it,X[2+i],469,.75+i*.05));
 hd('A',A[1],A[2],X[0],611,.85);A[3].forEach((it,i)=>cell('A',it,X[i],637,.9+i*.05));return h.join('')};
-const DEMO={cup:'Hand over a cup of water without spilling. Count successes out of 10 tries.',drone:'Fly over a test bed and flag the sick plants. Count the hits and the misses.',rover:'Deliver a package and come back without touching anyone. Log the time and every stop.'};
 const SAFE={
 sw:['Software',{cup:'Setup takes time, and the tools update often.',drone:'Setup takes time, and the tools update often.',rover:'Setup takes time, and the tools update often.'},{cup:['Free, open-source tools: LeRobot and Python.'],drone:['Free tools: the CoDrone EDU Python library or block coding.'],rover:['Free, open-source tools: LeRobot and Python.']},['Install and test everything before the first lesson.','Keep one software version for the whole project.']],
 pv:['Privacy and consent',{all:'Training runs are recorded on video, and students can appear in it.'},{},['Follow your district\'s policy on recording students and on consent.','Aim the cameras at the task, not at faces.','Keep recordings on the school\'s Mac mini. Delete them after the project.']],
@@ -820,7 +817,7 @@ const n=RB.stops.length;
 gen.innerHTML=RB.stops.map((s,i)=>`<article data-k="s${i}" class="${RB.ps[i]}"><p class="kk">${KS.map(k=>`<b class="${k}${k===RB.ps[i]?' on':''}">${KN[k]}</b>`).join('')}</p><p class="ki">${RB.name} · ${i+1} of ${n} · ${s.kick}</p><h2>${s.title}</h2><div class="nr">${s.rows.map((r,j)=>`<div><i>${j+1}</i><p><b>${r[0]}</b><em>${r[1]}</em>${r[2]}</p></div>`).join('')}</div><p class="lab">Standards</p><div class="st">${s.std.map(g=>`<div><em class="${g[0].startsWith('Gr 9')?'hs':''}">${g[0]}</em><p><b>${g[1]}</b> · ${g[2]} · ${g[3]}</p></div>`).join('')}</div>${lkf(s)?`<p class="lkn">Links to: ${lkf(s)}</p>`:''}</article>`).join('')+
 `<article data-k="price" class="pr"><h2>${RB.name}</h2><p class="b">${RB.price.sub}<small class="pms">+ one Mac mini, shared by multiple teams</small></p><div class="eqc"><ul>${priceUl(RB.price.ul)}</ul></div><p class="nt"><b>Basic supplies for every project:</b> cardboard, tape, a protractor, a flashlight, a phone and a ruler.</p></article>`+
 `<article data-k="safe"><p class="ki">Before you start</p><h2>Software, privacy, security, safety.</h2><p class="b">Four things to check with your school before a project starts, and how to lower each risk.</p></article>`+
-`<article data-k="next" class="L"><p class="ki">Assessment and next steps</p><h2>How students are assessed.</h2><p class="b">Students are assessed on the evidence they collect, not only on whether the robot works.</p><div class="rows"><div><b>Design log</b><span>Predictions, sketches and every change, dated each lesson.</span></div><div><b>Data</b><span>Measurements, graphs and the gap between the twin and the real robot.</span></div><div><b>Demo</b><span>${DEMO[rk]}</span></div><div><b>Explanation</b><span>Each team explains why it worked or failed, and what to change next.</span></div></div></article>`+
+`<article data-k="next" class="L"><p class="ki">Getting started</p><h2>What to do next.</h2><p class="b">These are sample projects in development. If one fits your class, here is how to start.</p></article>`+
 `<article data-k="sum"><p class="ki">${RB.name} · Contents</p><h2>${RB.sumT}</h2><p class="lg">Click a lesson to open it.</p><ol class="sum">${sumRows()}</ol></article>`;
 document.querySelector('article[data-k=learn2]').classList.toggle('actoff',!!RB.lrn.off);document.getElementById('wk').textContent=`${RB.name} · what makes it a robot`;
 document.querySelectorAll('#pick button,#bots button,#rsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===rk));
