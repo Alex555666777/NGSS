@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One Robot, Every Subject (v10)</title>
-<meta name="claude:search" content="A dark, animated slide tour for middle and high school teachers showing how robotics ties physics, math, computer science and engineering together. Viewers pick a robot arm, drone or delivery robot and step through lessons drawn on line art, each with NGSS and California standards codes. Each tour ends with a build-and-test engineering design lesson, plus a digital twin simulator, equipment costs and safety notes.">
+<title>One Robot, Every Subject (v23)</title>
+<meta name="claude:search" content="A dark, animated slide tour for middle and high school teachers showing how robotics ties physics, math, computer science and engineering together. Viewers pick a robot arm, drone or delivery robot and step through lessons drawn on line art, each with NGSS and California standards codes. Every lesson opens with one engineering design practice, and each tour ends with a build-and-test lesson. Includes a digital twin simulator, equipment costs and safety notes.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -164,6 +164,8 @@ article[data-k=data] .rows b{font-size:19px}
 .tg.gr p{color:#8b94a4}
 .tg h4 i:empty{display:none}
 .tg q{color:#fff;font-weight:600}
+.tg.EG q{quotes:none}
+.tg.EG{background:rgba(8,18,12,.94)}
 .fll{position:absolute;transform:translate(-50%,-50%);font:600 19px "Inter Tight",Inter;padding:6px 16px;border-radius:99px;border:2px solid var(--c);background:rgba(7,8,11,.92);color:var(--c);white-space:nowrap;opacity:0;animation:fade .5s ease-out var(--d) forwards;box-shadow:0 0 12px color-mix(in srgb,var(--c) 35%,transparent)}
 .mk.wk{width:41px;height:41px;margin:-20.5px 0 0 -20.5px;background:var(--c);color:#07080b;font:700 19px "Inter Tight",Inter;border-color:#07080b;box-shadow:0 0 0 2px var(--c),0 0 18px var(--c)}
 .mk.wk.lf span{left:auto;right:58px}
@@ -176,6 +178,7 @@ article[data-k=data] .rows b{font-size:19px}
 <div id="vp"><div id="lay"><img id="hero" alt=""></div>
 <svg id="fx" viewBox="0 0 960 900" width="960" height="900"></svg>
 <div id="fxh"></div>
+<p class="kk" id="stg"></p>
 </div>
 
 <style>
@@ -274,14 +277,30 @@ article[data-k=learn2] .rows b small{font-size:12px;line-height:1.3}
 .pick button b{font-size:18px}
 .pick button small{font-size:14px}
 .ng p.h span{background:#1a2140;color:#c2ceff}
-.eg{position:absolute;width:410px;height:196px;padding:20px 22px;border:1.5px solid color-mix(in srgb,var(--L) 45%,#2a313d);border-radius:16px;background:rgba(10,12,17,.95);opacity:0;animation:fade .5s ease-out var(--d) forwards}
-.eg i{position:absolute;top:-16px;right:-16px;width:40px;height:40px;border-radius:50%;background:var(--L);color:#07080b;font:800 20px "Inter Tight",Inter;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 4px #07080b,0 0 16px color-mix(in srgb,var(--L) 60%,transparent)}
+#gen .nr div{padding:5px 0}
+#gen .nr{margin-bottom:34px}
+#gen .st div{padding:3px 0}
+#gen .kk{display:none}
+#stg{position:absolute;left:24px;top:18px;z-index:8;margin:0;gap:14px;padding:8px 16px 7px;border-radius:99px;background:rgba(7,8,11,.9);border:1px solid #1d222b;font-size:14px;transition:opacity .4s}
+#stg:empty{opacity:0}
+#gen h2{margin-bottom:10px}
+#gen .lkn{margin-top:8px}
+#col #gen article.on{transform:translateY(calc(-50% + 22px)) scale(var(--ks,1));transform-origin:0 50%}
+:root{--EG:#5fe08a}
+.EG{--c:var(--EG)}
+.eg{position:absolute;width:410px;height:196px;padding:20px 22px;border:1.5px solid color-mix(in srgb,var(--EG) 45%,#2a313d);border-radius:16px;background:rgba(10,12,17,.95);opacity:0;animation:fade .5s ease-out var(--d) forwards}
+.eg i{position:absolute;top:-16px;right:-16px;width:40px;height:40px;border-radius:50%;background:var(--EG);color:#07080b;font:800 20px "Inter Tight",Inter;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 4px #07080b,0 0 16px color-mix(in srgb,var(--EG) 60%,transparent)}
 .eg h3{margin:0 0 4px;font:600 23px "Inter Tight",Inter;color:#fff}
-.eg small{display:block;font:600 13px Inter;color:var(--L);margin-bottom:12px}
+.eg small{display:block;font:600 13px Inter;color:var(--EG);margin-bottom:12px}
 .eg p{font-size:17px;line-height:1.4;color:var(--ink)}
-.etr{position:absolute;transform:translate(-50%,-50%);padding:10px 22px 11px;border-radius:99px;border:2px solid var(--L);background:#0e150b;text-align:center;white-space:nowrap;opacity:0;animation:fade .5s ease-out var(--d) forwards;box-shadow:0 0 18px color-mix(in srgb,var(--L) 35%,transparent)}
+.etr{position:absolute;transform:translate(-50%,-50%);padding:10px 22px 11px;border-radius:99px;border:2px solid var(--EG);background:#0b170f;text-align:center;white-space:nowrap;opacity:0;animation:fade .5s ease-out var(--d) forwards;box-shadow:0 0 18px color-mix(in srgb,var(--EG) 35%,transparent)}
 .etr b{display:block;font:600 19px "Inter Tight",Inter;color:#fff}
-.etr small{font:600 12px Inter;color:var(--L)}
+.etr small{font:600 12px Inter;color:var(--EG)}
+.egp{display:grid;grid-template-columns:120px 1fr;column-gap:14px;row-gap:10px;align-items:baseline;width:90%;margin:32px 0 48px;padding:10px 4px 10px;border-bottom:1.5px solid var(--EG);background:color-mix(in srgb,var(--EG) 7%,transparent)}
+.egp b{font:600 15px Inter;color:var(--EG);line-height:1.25;align-self:start}
+.egp small{font:500 12.5px Inter;color:var(--mu);white-space:nowrap}
+.egp p{font-size:15.5px;line-height:1.4;color:var(--ink)}
+.egp p.en{font:600 13.5px Inter;color:var(--EG)}
 </style>
 <div id="col">
 <article data-k="title">
@@ -303,7 +322,7 @@ article[data-k=learn2] .rows b small{font-size:12px;line-height:1.3}
 <p class="b">Sensors provide measurements. The robot interprets the measurements, compares the estimated situation with the goal, chooses an action, and sends commands to the motors. New measurements show what happened, and the loop begins again.</p>
 <div class="rows">
 <div class="S"><b>Sense</b><i class="nb">1</i><span>Measure light, distance, angle and force</span></div>
-<div class="P"><b>Perceive</b><i class="nb">2</i><span>Turn data into facts: "that's a hand"</span></div>
+<div class="P"><b>Perceive</b><i class="nb">2</i><span>Make a best guess: "90% sure it's a hand"</span></div>
 <div class="T"><b>Think</b><i class="nb">3</i><span>Compare what it perceived with the goal</span></div>
 <div class="N"><b>Plan</b><i class="nb">4</i><span>Choose the next move to close the gap</span></div>
 <div class="A"><b>Act</b><i class="nb">5</i><span>Move the motors to carry out the plan</span></div>
@@ -360,6 +379,10 @@ body[data-sc=twin] #twin{opacity:1;visibility:visible}
 #tcol .ki{color:var(--L)}
 #tcol .nr i{background:var(--L)}
 #tcol .nr p b{color:var(--L)}
+#tcol .nr{margin-bottom:24px}
+#tcol .egp{margin:18px 0 26px}
+#tcol{transform-origin:0 50%;transform:scale(var(--ts,1))}
+#tstg{position:absolute;left:670px;top:28px;margin:0;gap:14px;padding:8px 16px 7px;border-radius:99px;background:rgba(7,8,11,.9);border:1px solid #1d222b;font-size:14px}
 .tp{background:#0a0d13;border:1px solid #1f2633;border-radius:20px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px}
 .tph{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .tph b{font:600 20px "Inter Tight",Inter}
@@ -404,6 +427,7 @@ body[data-sc=twin] #twin{opacity:1;visibility:visible}
 #tgn{font-size:13px;color:var(--mu);line-height:1.35}
 </style>
 <section class="scene" id="twin">
+<p class="kk L" id="tstg"><b>Sense</b><b>Perceive</b><b>Think</b><b>Plan</b><b>Act</b><b class="on">Learn</b></p>
 <div id="tcol"></div>
 <div class="tp">
 <div class="tph"><b id="tph">Digital twin</b><span class="live">live model</span></div>
@@ -463,11 +487,17 @@ body[data-sc=twin] #twin{opacity:1;visibility:visible}
 
 <style>
 .nav{position:fixed;right:18px;bottom:16px;display:flex;gap:10px;align-items:center;z-index:9;font-size:14px;color:var(--mu)}
+#lkb{font-size:13px;color:#8b94a4;max-width:45vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:14px;padding:5px 12px;border-radius:99px;background:rgba(7,8,11,.8)}
+#lkb:empty{display:none}
+#lkb{position:relative;z-index:1}
+.nav .lkg{width:auto;height:auto;border-radius:0;background:none;border:0;padding:0;font:inherit;font-size:13px;color:#aab3c2;text-decoration:underline;text-decoration-color:#3a4252;text-underline-offset:3px;cursor:pointer}
+.nav .lkg:hover,.nav .lkg:focus-visible{color:#fff;text-decoration-color:#fff}
+#gen .lkn{display:none}
 .nav button{width:44px;height:44px;border-radius:50%;border:1px solid #262c37;background:#0e1116;font-size:18px}
 .prog{position:fixed;left:0;top:0;height:3px;background:var(--pc,var(--ac));width:0;z-index:9;transition:width .5s,background .5s}
 </style>
 <div class="prog" id="prog"></div>
-<nav class="nav"><span id="cnt"></span><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></nav>
+<nav class="nav"><span id="lkb"></span><span id="cnt"></span><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -526,7 +556,7 @@ fx:p=>{const C=[758,202],rl=p(735,512),rr=p(865,512),cm=p(800,512);
 {st:'T',kick:'Deciding what to do',sum:'algorithms, probability',mk:[265,1020],v:[330,760,1.1],
 title:'A small computer compares what it sees with the goal.',
 rows:[['Computer science','An algorithm:',' if the cup tilts past a limit, slow down.'],['Algebra','distance = speed × time',' predicts where the cup will be next.'],['Probability','"92% sure it\'s a hand"',' (an example): is that sure enough to let go?']],
-std:[G('Gr 6–8','6-8.AP.10','CA computer science','algorithms as flowcharts or pseudocode'),G('Gr 7','7.SP.C.5','Math','probability as a number from 0 to 1'),G('Gr 9–12','9-12.AP.14','CA computer science','choosing control structures'),G('Gr 9–12','S-CP.5','Statistics','conditional probability')],
+std:[G('Gr 6–8','6-8.AP.10','CA computer science','algorithms as flowcharts or pseudocode'),G('Gr 9–12','9-12.AP.14','CA computer science','choosing control structures'),G('Gr 9–12','S-CP.5','Statistics','conditional probability')],
 fx:p=>{const ctl=p(265,1020),cu=p(797,540),mo=p(416,300),dot=(q,c,d)=>svg.push(`<circle class="fd" cx="${f(q[0])}" cy="${f(q[1])}" r="8" fill="var(--${c})" stroke="#07080b" stroke-width="4" paint-order="stroke" style="--d:${d}s;filter:drop-shadow(0 0 6px var(--${c}))"/>`);
  svg.push(`<ellipse class="fd" cx="${f(ctl[0])}" cy="${f(ctl[1])}" rx="46" ry="30" fill="none" stroke="#07080b" stroke-opacity=".9" stroke-width="11" style="--d:1s"/>`);rg(ctl,46,'T',1,30,5);
  fl([cu,ctl],'S',1.1,4,'tilt reading in');fl([ctl,mo],'A',1.4,4,'motor command out');dot(cu,'S',1.1);dot(mo,'A',1.4);
@@ -642,7 +672,7 @@ fx:p=>{const b=p(480,330),hubs=[p(725,345),p(840,140),p(130,245),p(300,75)];
  ar(b,[b[0],b[1]+160],'A',1.6,5);tx([b[0]+26,b[1]+140],'W','A',2.1);bub(820,640,110,'g_motor',hubs[0],'A',1);
  tag(170,640,250,'1','Physics','<p>Weight W = mg</p>',[b[0],b[1]+160],'A',2.2);
  tag(470,40,300,'2','Physics','<p>Thrust &gt; weight → it climbs</p>',[hubs[1][0],hubs[1][1]-105],'A',2.5);
- tag(470,770,420,'3','Algebra','<p>F = T − W = ma → 8.0 − 4.9 = 3.1 N → 6.2 m/s²</p>',b,'A',2.8)}},
+ tag(470,748,420,'3','Algebra','<p>F = T − W = ma → 8.0 − 4.9 = 3.1 N → 6.2 m/s²</p>',b,'A',2.8)}},
 {st:'A',kick:'How long can it fly?',sum:'energy, rates',mk:[480,390],v:[500,300,1.25],
 title:'The battery is a fixed tank of energy. Hovering drains it.',
 rows:[['Physics','A battery stores energy',' in joules and turns it into motion and heat.'],['Algebra','flight time = energy ÷ hover power',', a rate problem.'],['Algebra','60,000 J ÷ 100 W = 600 s:',' a 10-minute survey (the kit\'s example).']],
@@ -722,7 +752,7 @@ fx:p=>{const c=p(395,470);rg(c,64,'S',1,30);
 {st:'L',kick:'Is that a person?',sum:'probability, data',mk:[520,1190],v:[620,1120,1.3],
 title:'A detector learns from labeled photos, and still makes mistakes.',
 rows:[['Probability','An alarm says "person."',' How likely is it that someone is really there?'],['Statistics','Bayes\' rule:',' when people are rare, many alarms are false. About 27% are real in the kit\'s example.'],['Computer science','Label hallway photos, train a detector,',' then test it on new photos.']],
-std:[G('Gr 7','7.SP.C.5','Math','probability as a number from 0 to 1'),G('Gr 7','7.SP.C.8','Math','probabilities of compound events'),G('Gr 9–12','S-CP.5','Statistics','conditional probability'),G('Gr 9–12','9-12.DA.11','CA computer science','models built from collected data')],
+std:[G('Gr 9–12','S-CP.5','Statistics','conditional probability'),G('Gr 9–12','9-12.DA.11','CA computer science','models built from collected data')],
 fx:p=>{const e1=p(520,1190),e2=p(660,1130);
  svg.push(`<g class="fd" style="--d:1.2s"><rect x="720" y="210" width="170" height="300" rx="6" fill="none" stroke="var(--L)" stroke-width="2.5" stroke-dasharray="8 7"/><g transform="translate(805 352) scale(.8) translate(-805 -352)"><path d="M807 262 C819 262 825 272 823 284 L829 314 L851 330 Q857 336 850 340 L825 326 L821 348 L839 384 L847 462 Q847 472 837 472 L831 472 Q825 471 825 464 L819 394 L805 372 L789 406 L765 466 Q760 474 752 470 L749 468 Q744 464 748 458 L773 398 L787 354 L789 326 L777 346 L759 372 Q753 378 747 372 Q743 367 748 361 L769 330 L785 294 C789 274 797 262 807 262Z" fill="rgba(149,218,112,.08)" stroke="var(--L)" stroke-width="3" stroke-dasharray="6 5" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px var(--L))"/><circle cx="813" cy="238" r="15" fill="rgba(149,218,112,.08)" stroke="var(--L)" stroke-width="3" stroke-dasharray="6 5"/></g></g>`);
  ln(e2,[720,300],'L',1,2);ln(e2,[720,460],'L',1.1,2);tx([805,190],'person? 92%','L',1.6,17);
@@ -767,10 +797,11 @@ std:[G('Gr 6–8','MS-ETS1-1','NGSS engineering','define criteria and constraint
 fx:()=>engStop()}]}};
 
 
+const BTi=()=>RB.stops.findIndex(s=>s.kick==='Build and test'),PG=i=>{const b=BTi(),n=RB.stops.length;return b<0||i<b?7+i:i>b?6+i:7+n},TWP=()=>BTi()<0?7+RB.stops.length:6+RB.stops.length;
 const sumRows=()=>{const cd=s=>s.std.slice(0,1).concat(s.std.slice(-1)).map(g=>g[1]).filter((v,j,a)=>a.indexOf(v)===j).join(' · '),it=RB.stops.map((s,i)=>({i,s,k:RB.ps[i]}));
-const row=o=>`<li class="${o.k}" data-go="s${o.i}" tabindex="0"><i class="nb">✓</i><span>${o.s.sum}</span><small>${cd(o.s)}</small><em>${o.s.kick}</em><b class="pg">${7+o.i}</b></li>`;
-const tw=`<li class="L" data-go="twin" tabindex="0"><i class="nb">+</i><span>models, simulation</span><small>MS-ETS1-4 · HS-ETS1-4</small><em>Digital twin</em><b class="pg">${7+RB.stops.length}</b></li>`;
-return 'SPTNAL'.split('').map(k=>{const g=it.filter(o=>o.k===k);return g.length||k==='L'?`<li class="gh ${k}">${KN[k]}</li>`+g.map(row).join('')+(k==='L'?tw:''):''}).join('')};
+const row=o=>`<li class="${o.k}" data-go="s${o.i}" tabindex="0"><i class="nb">✓</i><span>${o.s.sum}</span><small>${cd(o.s)}</small><em>${o.s.kick}</em><b class="pg">${PG(o.i)}</b></li>`;
+const tw=`<li class="L" data-go="twin" tabindex="0"><i class="nb">+</i><span>models, simulation</span><small>MS-ETS1-4 · HS-ETS1-4</small><em>Digital twin</em><b class="pg">${TWP()}</b></li>`;
+return 'SPTNAL'.split('').map(k=>{const g=it.filter(o=>o.k===k);return g.length||k==='L'?`<li class="gh ${k}">${KN[k]}</li>`+(k==='L'?g.filter(o=>o.i!==BTi()).map(row).join('')+tw+g.filter(o=>o.i===BTi()).map(row).join(''):g.map(row).join('')):''}).join('')};
 const PIC={phone:'<svg viewBox="0 0 48 48"><path d="M24 30v16" stroke="#4b64d8" stroke-width="2.5"/><rect x="15" y="3" width="18" height="30" rx="4" fill="#e8edfc" stroke="#4b64d8" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="9" r="2.4" fill="#2b4fe0"/></svg>',drone:'<svg viewBox="0 0 48 48"><path d="M11 13l26 22M37 13L11 35" stroke="#4b64d8" stroke-width="3" stroke-linecap="round"/><ellipse cx="11" cy="13" rx="9" ry="3.5" fill="#e8edfc" stroke="#4b64d8" stroke-width="2" stroke-linejoin="round"/><ellipse cx="37" cy="13" rx="9" ry="3.5" fill="#e8edfc" stroke="#4b64d8" stroke-width="2" stroke-linejoin="round"/><ellipse cx="11" cy="35" rx="9" ry="3.5" fill="#e8edfc" stroke="#4b64d8" stroke-width="2" stroke-linejoin="round"/><ellipse cx="37" cy="35" rx="9" ry="3.5" fill="#e8edfc" stroke="#4b64d8" stroke-width="2" stroke-linejoin="round"/><rect x="17" y="18" width="14" height="12" rx="3" fill="#e8edfc" stroke="#4b64d8" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.5" fill="#2b4fe0"/></svg>',webcam:'<svg viewBox="0 0 48 48"><path d="M16 40h16M24 32v8" stroke="#4b64d8" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="10" width="32" height="22" rx="8" fill="#e8edfc" stroke="#4b64d8" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="21" r="7" fill="#e8edfc" stroke="#4b64d8" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="21" r="3.5" fill="#2b4fe0"/></svg>',depth:'<svg viewBox="0 0 48 48"><rect x="3" y="16" width="42" height="16" rx="5" fill="#e8edfc" stroke="#4b64d8" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="24" r="4" fill="#2b4fe0" stroke="#4b64d8" stroke-width="1.5"/><circle cx="24" cy="24" r="4.5" fill="#2b4fe0" stroke="#4b64d8" stroke-width="1.5"/><circle cx="37" cy="24" r="4" fill="#2b4fe0" stroke="#4b64d8" stroke-width="1.5"/></svg>',board:'<svg viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="26" rx="3" fill="#e8edfc" stroke="#4b64d8" stroke-width="2" stroke-linejoin="round"/><rect x="18" y="18" width="12" height="12" rx="1.5" fill="#2b4fe0"/><path d="M9 14h22" stroke="#4b64d8" stroke-width="2" stroke-dasharray="2 2"/><rect x="34" y="21" width="9" height="12" fill="#c9d5f7" stroke="#4b64d8" stroke-width="1.5"/></svg>',box:'<svg viewBox="0 0 48 48"><path d="M8 16l16-8 16 8v18l-16 8-16-8z" fill="#e8edfc" stroke="#4b64d8" stroke-width="2" stroke-linejoin="round"/><path d="M8 16l16 8 16-8M24 24v18" fill="none" stroke="#4b64d8" stroke-width="2"/><circle cx="32" cy="28" r="2.5" fill="#07080b" stroke="#4b64d8" stroke-width="1.5"/></svg>',scale:'<svg viewBox="0 0 48 48"><path d="M24 2v6" stroke="#4b64d8" stroke-width="2.5"/><rect x="17" y="8" width="14" height="26" rx="4" fill="#e8edfc" stroke="#4b64d8" stroke-width="2" stroke-linejoin="round"/><path d="M21 14h6M21 19h6M21 24h6" stroke="#4b64d8" stroke-width="1.5"/><path d="M24 34v5a4 4 0 1 1-4 4" fill="none" stroke="#4b64d8" stroke-width="2.5" stroke-linecap="round"/></svg>'};
 const picOf=n=>/phone/i.test(n)?PIC.phone:/CoDrone|Crazyflie|DuckieDrone/.test(n)?`${PIC.drone}`:/OAK-D/.test(n)?PIC.depth:/webcam/i.test(n)?(/scale/.test(n)?PIC.webcam+PIC.scale:PIC.webcam):/Raspberry/.test(n)?PIC.board:/Mac mini/.test(n)?PI2.mini:/LiDAR/.test(n)?PI2.lidar:/Pinhole/.test(n)?PIC.box:/LeKiwi/.test(n)?`<img src="${TH.rover}" alt="">`:/SO-101|XLeRobot/.test(n)?`<img src="${TH.arm}" alt="">`:'';
 const PF='fill="#e8edfc" stroke="#4b64d8" stroke-width="2" stroke-linejoin="round"',PK='fill="none" stroke="#4b64d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"',PV=b=>`<svg viewBox="0 0 48 48">${b}</svg>`,rad=(n,r,fn)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return fn(24+Math.cos(a)*r,24+Math.sin(a)*r,a*180/Math.PI)}).join('');
@@ -819,6 +850,31 @@ sw:['Software',{cup:'Setup takes time, and the tools update often.',drone:'Setup
 pv:['Privacy and consent',{all:'Training runs are recorded on video, and students can appear in it.'},{},['Follow the district\'s policy on recording students and on consent.','Aim the cameras at the task, not at faces.','Keep recordings on the school\'s Mac mini. Delete them after the project.']],
 sc:['Security',{all:'A connected robot could be accessed or controlled by someone else.'},{},['Use a separate school network or a direct cable.','Change every default password.','Train locally, so recordings stay at school.']],
 sf:['Safety',{cup:'The arm can pinch fingers and spill water.',drone:'Spinning propellers and lithium batteries.',rover:'A moving robot among students in a hallway.'},{cup:['Limit speed and grip force in software.','Keep an emergency stop within reach.','Hands out of the work area while it moves.'],drone:['Propeller guards on. Fly only in a marked area.','Safety glasses for everyone nearby.','Charge batteries under supervision. Retire damaged ones.'],rover:['Set a low speed limit. Test the stopping distance first.','Start in empty hallways, with an adult walking alongside.','Keep a stop key ready on the teacher\'s computer.']},[]]};
+const ETSD={'MS-ETS1-1':'define criteria and constraints','MS-ETS1-2':'evaluate competing designs','MS-ETS1-3':'analyze data from tests','MS-ETS1-4':'test, then modify the design','HS-ETS1-3':'trade-offs between criteria','HS-ETS1-4':'model a solution before building it'};
+const EGP={
+'Holding without crushing':['MS-ETS1-1','Before building a gripper, students write the criteria: the cup must not slip, and it must not crush. A spring scale checks both.','Criteria first: no slip, no crush. A spring scale checks both.'],
+'Finding the cup':['MS-ETS1-3','Students set the cup at known spots, record where the camera says it is, and plot the error. The data shows how far to trust the camera.','Camera vs. ruler at known spots. Plot the error.'],
+'Deciding what to do':['MS-ETS1-1','Students choose how sure the robot must be before it grips, and justify the number by what a wrong grip would cost.','How sure before it grips? Justify the number.'],
+'Reaching the cup':['MS-ETS1-4','Students model the reach on paper, test it with a cardboard arm, and fix the model where the two disagree.','Model on paper, test with cardboard, fix the model.'],
+'Moving without spilling':['MS-ETS1-3','Point 3 comes from data: students log every spill trial, compare the spread at each speed, and let the results set the cap.','Log every trial. Let the data set the cap.'],
+'Turning a joint':['MS-ETS1-2','Students run the same lift test on two motor and gear setups, then pick one on speed, strength and battery use.','Same lift test, two motor setups. Pick with data.'],
+'Handing it to a person':['HS-ETS1-3','Students rank speed, comfort and safety for a handover, and explain why safety comes first even when it costs time.','Rank speed, comfort and safety. Defend the order.'],
+'Spotting a sick leaf':['MS-ETS1-3','Students run the threshold on sample photos, tally false alarms and misses in a table, and pick the threshold with the fewest costly mistakes.','Tally false alarms and misses. Pick the threshold.'],
+'Where exactly is that plant?':['MS-ETS1-2','Students compare a low flight plan and a high one on photo detail and garden coverage, then choose one for the survey.','Low or high? Compare detail and coverage.'],
+'Staying level':['MS-ETS1-4','Students change one setting, how hard it corrects, fly again and compare the wobble. One change at a time.','Change one setting, fly again, compare the wobble.'],
+'Staying up':['MS-ETS1-4','Students predict climb or hover from the numbers, then weigh a propeller\'s push on a scale to check the prediction.','Predict from the numbers, check on a scale.'],
+'How long can it fly?':['MS-ETS1-1','The battery is a constraint: students work out how big a survey one charge allows, and plan the route to fit.','One charge limits the survey. Plan to fit.'],
+'Flying safely':['MS-ETS1-2','Point 3 becomes a checklist: students fly with and without propeller guards and score each setup against it.','Score each setup against the safety checklist.'],
+'Is it worth it?':['HS-ETS1-3','Point 3 becomes a decision: students set cost, time and accuracy against hours saved and spraying avoided, and make a recommendation.','Is it worth it? Back the answer with numbers.'],
+'How far is that wall?':['MS-ETS1-3','Students compare sensor readings with a tape measure at five distances and find the range where the sensor can be trusted.','Sensor vs. tape measure at five distances.'],
+'Where am I?':['MS-ETS1-3','Students drive a square several times, measure the drift after each lap, and graph how it grows.','Drive a square. Graph how the drift grows.'],
+'Making a map':['MS-ETS1-4','Students draw the hallway as a grid, check it against the real hallway, and fix the cells that were wrong.','Check the grid against the hallway. Fix it.'],
+'Is that a person?':['MS-ETS1-1','Students decide how many false alarms are acceptable so that no person is missed, and write it down as a criterion.','How many false alarms so no one is missed?'],
+'Which way should I go?':['HS-ETS1-4','Point 3 starts on paper: students simulate routes on the grid before the robot drives, then test the best one in the hallway.','Simulate routes first, then drive the best one.'],
+'Will the battery last?':['MS-ETS1-1','The round trip is a constraint: students check that one charge covers it, with a safety margin, before any run.','Round trip on one charge, with a margin.'],
+'Sharing the hallway':['HS-ETS1-3','Point 3 uses a decision matrix: students weigh speed, safety and privacy, and defend the rules they pick.','Weigh speed, safety and privacy. Defend the rules.'],
+'Build and test':['MS-ETS1-1 to 4','Each lesson practiced one step. Here students run the whole cycle on their own robot: set criteria, compare designs, test and log data, then improve and retest.','']};
+const ETN={'MS-ETS1-1 to 4':'The full design cycle','MS-ETS1-1':'Define criteria and constraints','MS-ETS1-2':'Evaluate competing designs','MS-ETS1-3':'Analyze test data','MS-ETS1-4':'Test, then refine','HS-ETS1-3':'Weigh trade-offs','HS-ETS1-4':'Simulate before building'};
 const ENG={
 cup:{c:['Hand over a paper cup of water: no spill, no crushed cup, no hard bump.','Bare fingers or foam pads? Score each grip design against the criteria.','Ten spill trials at each speed. Log every result, then find the mean and spread.','Set the speed limit below the spill line, test again, update the twin.'],t:'Faster handover or safer handover?'},
 drone:{c:['Find the sick plants in the school garden on one battery charge.','Fly low for sharp pixels or high for a wider view? Compare both plans.','Fly the survey. Count the false alarms and the missed plants.','Adjust the color threshold and the height, then fly again.'],t:'Flight time, detail or accuracy?'},
@@ -826,9 +882,11 @@ rover:{c:['Deliver a package and return without touching anyone, before the bell
 const engFx=()=>{const P=[[40,160],[510,160],[510,524],[40,524]],H=[['Define the problem','MS-ETS1-1 · criteria and constraints'],['Compare designs','MS-ETS1-2 · evaluate competing solutions'],['Test and log data','MS-ETS1-3 · analyze test results'],['Improve and retest','MS-ETS1-4 · iterate with a model']],E=ENG[rk];
 const h=P.map(([x,y],i)=>`<div class="eg" style="left:${x}px;top:${y}px;--d:${(.3+i*.25).toFixed(2)}s"><i>${'ABCD'[i]}</i><h3>${H[i][0]}</h3><small>${H[i][1]}</small><p>${E.c[i]}</p></div>`);
 h.push(`<div class="etr" style="left:490px;top:440px;--d:1.4s"><b>${E.t}</b><small>HS-ETS1-3 · weigh the trade-offs</small></div>`);return h.join('')};
-const engSvg=()=>{const a=(d,t)=>`<path class="fd" d="${d}" stroke="var(--L)" stroke-width="3" fill="none" stroke-linecap="round" style="--d:${t}s"/>`,hd=(x,y,r,t)=>`<path class="fd" d="M0 -9L12 0L0 9z" fill="var(--L)" transform="translate(${x} ${y}) rotate(${r})" style="--d:${t}s"/>`;
+const engSvg=()=>{const a=(d,t)=>`<path class="fd" d="${d}" stroke="var(--EG)" stroke-width="3" fill="none" stroke-linecap="round" style="--d:${t}s"/>`,hd=(x,y,r,t)=>`<path class="fd" d="M0 -9L12 0L0 9z" fill="var(--EG)" transform="translate(${x} ${y}) rotate(${r})" style="--d:${t}s"/>`;
 return a('M452 258H494',.55)+hd(498,258,0,.55)+a('M715 358V508',.8)+hd(715,512,90,.8)+a('M508 622H466',1.05)+hd(462,622,180,1.05)+a('M245 520V374',1.3)+hd(245,370,-90,1.3)};
 const engStop=()=>{svg.push(`<rect class="fd" x="-400" y="-400" width="1800" height="1800" fill="#07080b" fill-opacity=".86" style="--d:.1s"/>`+engSvg());html.push(engFx())};
+const egStd=s=>{const e=EGP[s.kick];if(!e||!ETSD[e[0]]||s.std.some(g=>g[1]===e[0]))return s.std;return [...s.std,G(e[0].startsWith('HS')?'Gr 9–12':'Gr 6–8',e[0],'NGSS engineering',ETSD[e[0]])]};
+const egRow=s=>{const e=EGP[s.kick];return e?`<div class="egp"><b>Engineering practice</b><p>${e[1]}</p><small>${e[0]}</small><p class="en">${ETN[e[0]]}</p></div>`:''};
 const safeFx=()=>{const P=[[40,140],[500,140],[40,465],[500,465]];return Object.values(SAFE).map((t,i)=>{const risk=t[1][rk]||t[1].all,mit=[...(t[2][rk]||[]),...t[3]];return `<div class="sg" style="left:${P[i][0]}px;top:${P[i][1]}px;--d:${(.2+i*.12).toFixed(2)}s"><h3>${t[0]}</h3><p class="sr"><b>Risk</b>${risk}</p><p class="sm"><b>Mitigation</b></p><ul>${mit.map(m=>`<li>${m}</li>`).join('')}</ul></div>`}).join('')};
 const priceUl=h=>h.replace(/<li( class="(\w+)")?>([^<]*)<strong>/g,(m,a,c,n)=>`<li${a||''}><i class="pi">${picOf(n)}</i><span>${n}${c==='cpu'?'<em class="lb">Compute</em>':c==='opt'?'<em class="lb">Optional</em>':''}</span><strong>`);
 let rk='cup',RB=ROB.cup,K0=1,steps=[],cur=0;
@@ -839,16 +897,16 @@ const cat=c=>/ETS/.test(c)?1:/^(MS|HS)-(PS|ESS|LS)/.test(c)?0:/^(6-8|9-12)\./.te
 const build=()=>{
 RB=ROB[rk];K0=Math.min(VW/RB.w,VH/RB.h)*.94;
 if(!RB._o){const o=RB.stops.map((_,i)=>i).sort((a,b)=>KS.indexOf(RB.ps[a])-KS.indexOf(RB.ps[b])||a-b),sl={};o.forEach((oi,ni)=>{if(RB.sumL&&RB.sumL[oi]!==undefined)sl[ni]=RB.sumL[oi]});RB.stops=o.map(i=>RB.stops[i]);RB.ps=o.map(i=>RB.ps[i]);if(RB.sumL)RB.sumL=sl;RB._o=1}
-const lkf=s=>(RB.lk||[]).filter(p=>p.includes(s.kick)).map(p=>p[0]===s.kick?p[1]:p[0]).map(k=>{const j=RB.stops.findIndex(t=>t.kick===k);return `${k} (slide ${7+j})`}).join(' · ');
+const lkf=s=>(RB.lk||[]).filter(p=>p.includes(s.kick)).map(p=>p[0]===s.kick?p[1]:p[0]).map(k=>{const j=RB.stops.findIndex(t=>t.kick===k);return `<button class="lkg" data-go="s${j}">${k} (slide ${PG(j)})</button>`}).join(' · ');
 const n=RB.stops.length;
-gen.innerHTML=RB.stops.map((s,i)=>`<article data-k="s${i}" class="${RB.ps[i]}"><p class="kk">${KS.map(k=>`<b class="${k}${k===RB.ps[i]?' on':''}">${KN[k]}</b>`).join('')}</p><p class="ki">${RB.name} · ${i+1} of ${n} · ${s.kick}</p><h2>${s.title}</h2><div class="nr">${s.rows.map((r,j)=>`<div><i>${j+1}</i><p><b>${r[0]}</b><em>${r[1]}</em>${r[2]}</p></div>`).join('')}</div><p class="lab">Standards</p><div class="st">${s.std.map(g=>`<div><em class="${g[0].startsWith('Gr 9')?'hs':''}">${g[0]}</em><p><b>${g[1]}</b> · ${g[2]} · ${g[3]}</p></div>`).join('')}</div>${lkf(s)?`<p class="lkn">Links to: ${lkf(s)}</p>`:''}</article>`).join('')+
+gen.innerHTML=RB.stops.map((s,i)=>`<article data-k="s${i}" class="${RB.ps[i]}"><p class="kk">${KS.map(k=>`<b class="${k}${k===RB.ps[i]?' on':''}">${KN[k]}</b>`).join('')}</p><p class="ki">${RB.name} · ${i+1} of ${n} · ${s.kick}</p><h2>${s.title}</h2>${egRow(s)}<div class="nr">${s.rows.map((r,j)=>`<div><i>${j+1}</i><p><b>${r[0]}</b><em>${r[1]}</em>${r[2]}</p></div>`).join('')}</div><div class="st">${egStd(s).map(g=>`<div><em class="${g[0].startsWith('Gr 9')?'hs':''}">${g[0]}</em><p><b>${g[1]}</b> · ${g[2]} · ${g[3]}</p></div>`).join('')}</div>${lkf(s)?`<p class="lkn">Links to: ${lkf(s)}</p>`:''}</article>`).join('')+
 `<article data-k="price" class="pr"><h2>${RB.name}</h2><p class="b">${RB.price.sub}<small class="pms">+ one Mac mini, shared by multiple teams</small></p><div class="eqc"><ul>${priceUl(RB.price.ul)}</ul></div><p class="nt"><b>Basic supplies for every project:</b> cardboard, tape, a protractor, a flashlight, a phone and a ruler.</p></article>`+
 `<article data-k="safe"><p class="ki">Before a project starts</p><h2>The essentials.</h2><p class="b">Software, privacy, security and safety: what to confirm with the school/learning institution, and how to lower each risk.</p></article>`+
 `<article data-k="sum"><p class="ki">${RB.name} · Contents</p><h2>${RB.sumT}</h2><p class="lg">Click a lesson to open it.</p><ol class="sum">${sumRows()}</ol></article>`;
 document.querySelector('article[data-k=learn2]').classList.toggle('actoff',!!RB.lrn.off);document.getElementById('wk').textContent=`${RB.name} · what makes it a robot`;
 document.querySelectorAll('#pick button,#bots button,#rsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===rk));
 const W=RB.W;
-steps=[{k:'title',v:W},{k:'what',v:W,what:1},{k:'learn2',v:W,cmp:1},{k:'data',v:W,data:1},{k:'parts',v:W,parts:1},{k:'sum',v:W,sum:1},...RB.stops.map((s,i)=>({k:'s'+i,v:s.v,c:RB.ps[i],fx:s.fx})),{sc:'twin',k:'twin',c:'L'},{k:'price',v:W},{k:'safe',v:W,safe:1},{sc:'three'}];
+steps=[{k:'title',v:W},{k:'what',v:W,what:1},{k:'learn2',v:W,cmp:1},{k:'data',v:W,data:1},{k:'parts',v:W,parts:1},{k:'sum',v:W,sum:1},...RB.stops.map((s,i)=>({k:'s'+i,v:s.v,c:RB.ps[i],fx:s.fx})).filter((s,i)=>i!==BTi()),{sc:'twin',k:'twin',c:'L'},...RB.stops.map((s,i)=>({k:'s'+i,v:s.v,c:RB.ps[i],fx:s.fx})).filter((s,i)=>i===BTi()),{k:'price',v:W},{k:'safe',v:W,safe:1},{sc:'three'}];
 twinBuild();
 hero.src=IMG[RB.hero];hero.alt=`Line drawing of the ${RB.name} robot`;hero.style.width=RB.w+'px';hero.style.height=RB.h+'px';
 };
@@ -1003,7 +1061,8 @@ const twinLoop=t=>{if(B.dataset.sc==='twin'){const sm=SIM[RB.twin.sim];
   LB.forEach(o=>{const q=o.p.clone().project(cam);o.e.style.display=o.on&&o.e.textContent&&q.z<1&&(o.ly!=='sens'||LY.sens)?'':'none';o.e.style.left=((q.x+1)/2*w)+'px';o.e.style.top=((1-q.y)/2*h)+'px'})}
  else tsv.innerHTML=`<defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#141b28" stroke-width="1"/></pattern></defs><rect width="860" height="400" fill="url(#gp)"/>`+sm.draw(tv,sm.calc(tv),t)}tan=requestAnimationFrame(twinLoop)};
 const twinBuild=()=>{const tw=RB.twin,sm=SIM[tw.sim];
- document.getElementById('tcol').innerHTML=`<p class="ki">${RB.name} · digital twin</p><h2>${tw.title}</h2><p class="b">A digital twin is a virtual copy of the real robot with the same sizes, forces and formulas. Students predict in the twin, run the real robot, and compare. When the two agree, the model is validated.</p><div class="nr">${tw.rows.map((r,j)=>`<div><i>${j+1}</i><p><b>${r[0]}</b><em>${r[1]}</em>${r[2]}</p></div>`).join('')}</div><p class="lab">Standards</p><div class="st">${tw.std.map(g=>`<div><em class="${g[0].startsWith('Gr 9')?'hs':''}">${g[0]}</em><p><b>${g[1]}</b> · ${g[2]} · ${g[3]}</p></div>`).join('')}</div>`;
+ document.getElementById('tcol').innerHTML=`<p class="ki">${RB.name} · digital twin</p><h2>${tw.title}</h2><div class="egp"><b>Engineering practice</b><p>A digital twin is a virtual copy of the real robot with the same sizes, forces and formulas. Students predict in the twin, run the real robot, and compare. When the two agree, the model is validated.</p><small>MS-ETS1-4</small><p class="en">Test, then refine</p></div><div class="nr">${tw.rows.map((r,j)=>`<div><i>${j+1}</i><p><b>${r[0]}</b><em>${r[1]}</em>${r[2]}</p></div>`).join('')}</div><div class="st">${tw.std.map(g=>`<div><em class="${g[0].startsWith('Gr 9')?'hs':''}">${g[0]}</em><p><b>${g[1]}</b> · ${g[2]} · ${g[3]}</p></div>`).join('')}</div>`;
+ {const tc=document.getElementById('tcol');tc.style.setProperty('--ts',Math.min(1,770/tc.offsetHeight).toFixed(3))}
  document.getElementById('tph').textContent=sm.name;document.getElementById('tpl').textContent=sm.pl;document.getElementById('tml').textContent=sm.ml;tme.value=sm.demo;tme.classList.add('inv');
  tv={};sm.ctrl.forEach(c=>tv[c[0]]=c[6]);
  const tc=document.getElementById('tc');tc.style.gridTemplateColumns=`repeat(${sm.ctrl.length},1fr)`;
@@ -1017,6 +1076,7 @@ cur=Math.max(0,Math.min(steps.length-1,i));const s=steps[cur];
 if(s.sc==='twin'&&B.dataset.sc!=='twin'){intro=performance.now();AUTO=true;aph=-1;orb=0;Object.assign(LY,{env:true,sens:true,depth:false,lab:true});applyLY();syncBtn()}
 B.dataset.sc=s.sc||'z';
 document.querySelectorAll('#col article').forEach(a=>a.classList.toggle('on',a.dataset.k===s.k));
+{const a=document.querySelector('#gen article.on'),l=a&&a.querySelector('.lkn');document.getElementById('lkb').innerHTML=l?l.innerHTML:'';const sg=document.getElementById('stg'),kq=a&&a.querySelector('.kk');sg.innerHTML=kq?kq.innerHTML:'';sg.className='kk '+(a?a.className.replace(/\bon\b/,'').trim():'');if(a)a.style.setProperty('--ks',Math.min(1,812/a.offsetHeight).toFixed(3))}
 document.getElementById('rsw').classList.toggle('off',s.k==='title');R.style.setProperty('--pc',s.c?`var(--${s.c})`:'var(--ac)');
 svg=[];html=[];
 if(!s.sc){
@@ -1070,9 +1130,9 @@ document.getElementById('next').addEventListener('click',()=>show(cur+1));
 const hlK=e=>{const li=e.target.closest&&e.target.closest('.sum li[data-go^="s"]');document.querySelectorAll('#fxh .mk[data-j]').forEach(d=>d.classList.toggle('hl',!!li&&d.dataset.j===li.dataset.go.slice(1)))};
 document.addEventListener('mouseover',hlK);document.addEventListener('focusin',hlK);
 const goK=el=>{const i=steps.findIndex(s=>s.k===el.dataset.go);if(i>=0)show(i)};
-document.addEventListener('click',e=>{const li=e.target.closest&&e.target.closest('.sum li[data-go]');if(li)goK(li)});
+document.addEventListener('click',e=>{const li=e.target.closest&&e.target.closest('.sum li[data-go],.lkg[data-go]');if(li)goK(li)});
 document.addEventListener('keydown',e=>{const li=e.target.closest&&e.target.closest('.sum li[data-go]');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();goK(li)}},true);
-addEventListener('keydown',e=>{if(e.target.matches&&e.target.matches('input'))return;if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){if(e.key===' '||e.key==='Enter'){if(e.target.closest&&e.target.closest('button'))return}e.preventDefault();show(cur+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(steps.length-1);else if(['1','2','3'].includes(e.key))pickR(['cup','drone','rover'][+e.key-1],cur>5&&cur<6+RB.stops.length?5:cur)});
+addEventListener('keydown',e=>{if(e.target.matches&&e.target.matches('input'))return;if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){if(e.key===' '||e.key==='Enter'){if(e.target.closest&&e.target.closest('button'))return}e.preventDefault();show(cur+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(steps.length-1);else if(['1','2','3'].includes(e.key))pickR(['cup','drone','rover'][+e.key-1],cur>5&&cur<7+RB.stops.length&&steps[cur].k!=='twin'?5:cur)});
 addEventListener('resize',fit);
 function qnet(){const g=document.getElementById('qg'),sv=document.getElementById('qnet');if(!g)return;const sp=[...g.querySelectorAll('span')],cs=getComputedStyle(document.documentElement);
 const pt=sp.map((s,i)=>[i<3?s.offsetLeft+s.offsetWidth-4.5:s.offsetLeft+4.5,s.offsetTop+s.offsetHeight/2]);
