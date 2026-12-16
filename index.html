@@ -335,7 +335,7 @@ article[data-k=learn2] .rows b small{font-size:12px;line-height:1.3}
 <button data-r="rover" aria-pressed="false"><img alt="" data-t="rover"><b>Hallway Courier</b><small>Delivery robot</small></button>
 </div>
 <div class="ng"><div><b>Middle school</b><small>Grades 6–8 · NGSS</small><p><span>MS-PS2-2</span><span>MS-PS3-1</span><span>MS-PS4-2</span><span>MS-ETS1-1 to 4</span></p></div><div><b>High school</b><small>Grades 9–12 · NGSS</small><p class="h"><span>HS-PS2-1</span><span>HS-PS2-3</span><span>HS-PS3-3</span><span>HS-PS4-5</span><span>HS-ETS1-3, -4</span></p></div></div>
-<button id="ngss-cover-board" type="button" data-go="bulletin">Bulletin Board</button>
+<button id="ngss-cover-board" type="button" data-go="bulletin">Community Bulletin Board</button>
 </article>
 
 <article data-k="what">
@@ -532,9 +532,9 @@ body[data-sc=bulletin] .cv{visibility:hidden}
 </style>
 <section id="ngss-board-slide" aria-labelledby="ngss-board-title">
   <div class="ngss-board-inner">
-    <div class="ngss-board-header"><div><p class="ngss-board-kicker">NGSS Robotics · Workshop discussion</p><h2 id="ngss-board-title">Bulletin Board</h2></div>
-    <a class="ngss-board-link" href="https://gserobotics.com/bulletin-board.html?view=ngss&amp;v=4fee7bb" target="_blank" rel="noopener noreferrer">Open board in a new tab ↗</a></div>
-    <iframe id="ngss-board-frame" title="Workshop Bulletin Board" data-src="https://gserobotics.com/bulletin-board.html?view=ngss&amp;v=4fee7bb"></iframe>
+    <div class="ngss-board-header"><div><p class="ngss-board-kicker">NGSS Robotics · Workshop discussion</p><h2 id="ngss-board-title">Community Bulletin Board</h2></div>
+    <a class="ngss-board-link" href="https://gserobotics.com/bulletin-board.html?view=ngss&amp;v=f9ddd37" target="_blank" rel="noopener noreferrer">Open board in a new tab ↗</a></div>
+    <iframe id="ngss-board-frame" title="Community Bulletin Board" data-src="https://gserobotics.com/bulletin-board.html?view=ngss&amp;v=f9ddd37"></iframe>
   </div>
 </section>
 <div id="ngss-contents" hidden>
@@ -1125,7 +1125,7 @@ document.getElementById('tc').addEventListener('input',e=>{const r=e.target;if(!
 tme.addEventListener('input',twinUpd);
 requestAnimationFrame(twinLoop);
 const tocRoot=document.getElementById('ngss-contents'),tocPanel=document.getElementById('ngss-contents-panel'),tocToggle=document.getElementById('ngss-contents-toggle'),tocClose=document.getElementById('ngss-contents-close'),tocList=document.getElementById('ngss-contents-list');
-const tocNames={title:'Title and Tours',what:'Robot Control Loop',learn2:'Rules or Learning',data:'Training a Robot',parts:'Robot Hardware',sum:'Lesson Map',twin:'Digital Twin',price:'Equipment and Costs',safe:'Workshop Safety',three:'Compare the Robots',bulletin:'Bulletin Board'};
+const tocNames={title:'Title and Tours',what:'Robot Control Loop',learn2:'Rules or Learning',data:'Training a Robot',parts:'Robot Hardware',sum:'Lesson Map',twin:'Digital Twin',price:'Equipment and Costs',safe:'Workshop Safety',three:'Compare the Robots',bulletin:'Community Bulletin Board'};
 const tocLessons={'Finding the cup':'Camera and Optics','Deciding what to do':'Robot Decisions','Turning a joint':'Motor Encoders','Reaching the cup':'Joint Angles','Holding without crushing':'Gripper Force','Moving without spilling':'Speed and Motion','Handing it to a person':'Human Safety','Build and test':'Build and Test','Spotting a sick leaf':'Detecting Sick Leaves','Staying level':'Feedback and Balance','Where exactly is that plant?':'Camera Coverage','Staying up':'Lift and Gravity','How long can it fly?':'Battery and Energy','Flying safely':'Impact and Safety','Is it worth it?':'Survey Uncertainty','How far is that wall?':'Echo Distance','Where am I?':'Wheel Odometry','Making a map':'Laser Mapping','Is that a person?':'Object Detection','Which way should I go?':'Route Planning','Will the battery last?':'Payload and Energy','Sharing the hallway':'Safety Tradeoffs'};
 function toggleContents(open,restore=false){
  tocPanel.hidden=!open;
