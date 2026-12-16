@@ -10,7 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
 <style>
-#ngss-contents{position:absolute;z-index:8;top:38px;right:56px;transform-origin:top right;text-align:left}
+#ngss-contents{position:fixed;z-index:12;top:max(12px,calc((100vh - 900px * var(--k))/2 + 38px * var(--k)));right:max(12px,calc((100vw - 1600px * var(--k))/2 + 56px * var(--k)));transform:scale(var(--k));transform-origin:top right;text-align:left}
+body[data-sc=bulletin] #ngss-contents{top:12px;right:clamp(16px,5vw,80px)}
+body[data-sc=bulletin] #ngss-board-slide{padding-top:max(50px,clamp(24px,4.5vw,60px))}
 #ngss-contents[hidden],#ngss-contents-panel[hidden]{display:none}
 #ngss-contents-toggle,#ngss-contents-close{border:1px solid #374560;border-radius:8px;background:#101725;color:#e1e8ff;line-height:1.3}
 #ngss-contents-toggle{display:flex;gap:.55em;align-items:center;margin-left:auto;padding:10px 14px;font-size:16px}
@@ -22,12 +24,10 @@
 #ngss-contents-close{margin-left:auto;min-width:35px;min-height:35px;font-size:22px}
 #ngss-contents-list{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--toc-rows,10),auto);grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 15px}
 #ngss-contents-list button{border:1px solid transparent;border-radius:6px;width:100%;display:flex;align-items:baseline;gap:10px;background:transparent;color:#e9edf4;text-align:left;padding:6px 7px;font-size:16px;line-height:1.3}
-#ngss-contents-list button:hover,#ngss-contents-list button:focus-visible{background:#192440;border-color:#425581}
+#ngss-contents-list button:hover,#ngss-contents-list button:focus-visible,#ngss-contents-list button[aria-current=step]{background:#192440;border-color:#425581}
 #ngss-contents-list .toc-no{font-size:.8em;color:#a5b7ff;font-variant-numeric:tabular-nums;flex:none}
 #ngss-contents-list .toc-board{color:#75ded0}
-@media(max-width:800px){#ngss-contents{transform:scale(calc(1 / var(--k)));top:26px;right:26px}#ngss-contents-toggle{font-size:12px;padding:6px 9px}#ngss-contents-panel{width:min(91vw,420px);max-height:60vh;overflow:auto;top:34px;padding:12px}#ngss-contents-list{gap:2px 5px}#ngss-contents-list button{font-size:12px;gap:5px;padding:4px}#ngss-contents-tour{font-size:11px}.ngss-toc-head h2{font-size:19px}}
-@media(max-width:800px){body[data-contents-open] #vp{overflow:visible}}
-body[data-contents-open] #ngss-contents{z-index:10}
+@media(max-width:800px){#ngss-contents{transform:none;top:12px;right:16px}#ngss-contents-toggle{font-size:12px;padding:6px 9px}#ngss-contents-panel{width:min(91vw,420px);max-height:60vh;overflow:auto;top:34px;padding:12px}#ngss-contents-list{gap:2px 5px}#ngss-contents-list button{font-size:12px;gap:5px;padding:4px}#ngss-contents-tour{font-size:11px}.ngss-toc-head h2{font-size:19px}}
 /* VOICE: quiet, confident, for teachers who are new to robotics
    IDEA: a teacher at a poster, drawing the physics and math right onto the robot, for any of three robots
    PICTURE: the kits' line drawings of an arm, a drone and a delivery robot, with arrows, angles and formulas traced on them
@@ -197,13 +197,6 @@ article[data-k=data] .rows b{font-size:19px}
 <svg id="fx" viewBox="0 0 960 900" width="960" height="900"></svg>
 <div id="fxh"></div>
 <p class="kk" id="stg"></p>
-<div id="ngss-contents" hidden>
-  <button id="ngss-contents-toggle" type="button" aria-controls="ngss-contents-panel" aria-expanded="false"><span aria-hidden="true">☰</span> Contents</button>
-  <section id="ngss-contents-panel" aria-labelledby="ngss-contents-heading" hidden>
-    <div class="ngss-toc-head"><h2 id="ngss-contents-heading">Contents</h2><span id="ngss-contents-tour"></span><button id="ngss-contents-close" type="button" aria-label="Close contents">×</button></div>
-    <ol id="ngss-contents-list"></ol>
-  </section>
-</div>
 </div>
 
 <style>
@@ -539,6 +532,13 @@ body[data-sc=bulletin] .cv{visibility:hidden}
     <iframe id="ngss-board-frame" title="Workshop Bulletin Board" data-src="https://gserobotics.com/bulletin-board.html?view=ngss&amp;v=27ed586"></iframe>
   </div>
 </section>
+<div id="ngss-contents" hidden>
+  <button id="ngss-contents-toggle" type="button" aria-controls="ngss-contents-panel" aria-expanded="false"><span aria-hidden="true">☰</span> Contents</button>
+  <section id="ngss-contents-panel" aria-labelledby="ngss-contents-heading" hidden>
+    <div class="ngss-toc-head"><h2 id="ngss-contents-heading">Contents</h2><span id="ngss-contents-tour"></span><button id="ngss-contents-close" type="button" aria-label="Close contents">×</button></div>
+    <ol id="ngss-contents-list"></ol>
+  </section>
+</div>
 <div class="prog" id="prog"></div>
 <nav class="nav"><span id="lkb"></span><span id="cnt"></span><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></nav>
 
@@ -1128,7 +1128,8 @@ function drawContents(){
  const li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('span'),label=document.createElement('span'),lesson=/^s\d+$/.test(s.k||'')?RB.stops[Number(s.k.slice(1))]:null;
  b.type='button';n.className='toc-no';n.textContent=String(i+1).padStart(2,'0');label.textContent=tocNames[s.k||s.sc]||tocLessons[lesson?.kick]||lesson?.kick||'Lesson';
  if(s.sc==='bulletin')b.className='toc-board';
- b.append(n,label);b.onclick=()=>{toggleContents(false,i===0);show(i);if(i!==0)document.getElementById('prev').focus()};li.append(b);return li;
+ if(i===cur)b.setAttribute('aria-current','step');
+ b.append(n,label);b.onclick=()=>{show(i);toggleContents(false,true)};li.append(b);return li;
  }));
 }
 tocToggle.onclick=()=>{if(tocPanel.hidden){drawContents();toggleContents(true)}else toggleContents(false,true)};
@@ -1136,7 +1137,7 @@ tocClose.onclick=()=>toggleContents(false,true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tocPanel.hidden){e.preventDefault();toggleContents(false,true)}});
 const show=i=>{
 cur=Math.max(0,Math.min(steps.length-1,i));const s=steps[cur];
-tocRoot.hidden=s.k!=='title';if(tocRoot.hidden)toggleContents(false);else if(!tocPanel.hidden)drawContents();
+tocRoot.hidden=false;if(!tocPanel.hidden)toggleContents(false);
 if(s.sc==='twin'&&B.dataset.sc!=='twin'){intro=performance.now();AUTO=true;aph=-1;orb=0;Object.assign(LY,{env:true,sens:true,depth:false,lab:true});applyLY();syncBtn()}
 B.dataset.sc=s.sc||'z';
 if(s.sc==='bulletin'){const frame=document.getElementById('ngss-board-frame');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;}
