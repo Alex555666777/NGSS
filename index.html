@@ -314,7 +314,9 @@ article[data-k=learn2] .rows b small{font-size:12px;line-height:1.3}
 .garden-phone-note span{display:block;line-height:1.3}
 .garden-phone-note b{display:block;font-size:17px}
 .garden-phone-note small{display:block;margin-top:4px;font-size:14px;color:var(--mu)}
-.garden-phone-overlay{position:absolute;right:28px;bottom:58px;width:270px}
+.garden-phone-overlay{position:absolute;right:26px;top:425px;width:228px;gap:10px}
+.garden-phone-overlay .garden-phone-svg{width:76px;height:88px}
+#hero.garden-no-attached-camera{clip-path:polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,34% 34%,33.7% 45%,33.8% 54%,41% 58.5%,49% 58.5%,56.7% 55%,56.7% 48%,54.5% 38%,54.5% 34%,34% 34%,0% 0%)}
 .garden-phone-collect{position:absolute;right:474px;top:62px;width:375px}
 .garden-phone-coverage{position:absolute;width:84px;height:96px;transform:translate(-50%,-86%);filter:drop-shadow(0 0 8px #07080b);pointer-events:none}
 .garden-phone-bubble{display:grid;place-items:center;background:#101623}
@@ -1174,6 +1176,8 @@ if(!s.sc){
 const v=s.v,k=K0*v[2],p=(x,y)=>[VW/2+(x-v[0])*k,VH/2+(y-v[1])*k];
 lay.style.transform=`translate(${VW/2-v[0]*k}px,${VH/2-v[1]*k}px) scale(${k})`;
 lay.classList.toggle('dim',!!s.c);
+hero.classList.toggle('garden-no-attached-camera',rk==='drone'&&(!!s.what||s.k==='s0'||s.k==='s2'));
+
 if(s.fx){const a=svg.length,b=html.length;s.fx(p);const st=RB.stops[+s.k.slice(1)],o=st.st,n=s.c;if(o!==n){const re=new RegExp(`var\\(--${o}\\)`,'g'),rc=new RegExp(`class="(fll|tg|bb|mk) ${o}\\b`,'g'),fx=t=>t.replace(re,`var(--${n})`).replace(rc,`class="$1 ${n}`);for(let i=a;i<svg.length;i++)svg[i]=fx(svg[i]);for(let i=b;i<html.length;i++)html[i]=fx(html[i])}}
 if((s.k==='title'||s.k==='price')&&RB.tl){const q=RB.tl.sc||p(...RB.tl.at);html.push(`<div class="tbl${RB.tl.eq?' eq':''}" style="left:${f(q[0])}px;top:${f(q[1])}px${RB.tl.m?';transform:'+RB.tl.m+(RB.tl.o?'':' translate(-50%,-50%)'):''}${RB.tl.o?';transform-origin:0 0':''}${RB.tl.fs?';font-size:'+RB.tl.fs+'px':''}${RB.tl.lh?';line-height:'+RB.tl.lh+'px':''}${RB.tl.c?';color:'+RB.tl.c:''}">${RB.tl.h}<small>${RB.tl.s}</small></div>`)}
 if(s.what){const W=RB.what;spot([]);if(rk==='drone')html.push(gardenPhoneNote('Phone on a pole','Garden images · separate from the drone','garden-phone-overlay'));[['S','Sense'],['P','Perceive'],['T','Think'],['N','Plan'],['A','Act']].forEach(([c,l],j)=>{const q=p(...W[c]);html.push(`<div class="mk wk ${c}${W.lt===c?' lf':''}" style="left:${f(q[0])}px;top:${f(q[1])}px;--d:${(.5+j*.2).toFixed(1)}s">${j+1}<span>${l}</span></div>`)})}
