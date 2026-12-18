@@ -533,7 +533,7 @@ body[data-sc=twin] #twin{opacity:1;visibility:visible}
 <style>
 .nav{position:fixed;right:18px;bottom:16px;display:flex;gap:10px;align-items:center;z-index:9;font-size:14px;color:var(--mu)}
 #lkb{font-size:13px;color:#8b94a4;max-width:45vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:14px;padding:5px 12px;border-radius:99px;background:rgba(7,8,11,.8)}
-#lkb:empty{display:none}
+#lkb:empty{display:none}.ngss-footer-link{display:none;white-space:nowrap;margin-right:5px;color:#adb9cc;text-decoration:underline;text-underline-offset:3px;font:450 12px/1.2 Inter,system-ui,sans-serif}.ngss-footer-link:hover,.ngss-footer-link:focus-visible{color:#fff}body[data-sc=build-so101] #ngss-diy-footer-link,body[data-sc=bulletin] #ngss-board-footer-link{display:inline-block}
 #lkb{position:relative;z-index:1}
 .nav .lkg{width:auto;height:auto;border-radius:0;background:none;border:0;padding:0;font:inherit;font-size:13px;color:#aab3c2;text-decoration:underline;text-decoration-color:#3a4252;text-underline-offset:3px;cursor:pointer}
 .nav .lkg:hover,.nav .lkg:focus-visible{color:#fff;text-decoration-color:#fff}
@@ -542,7 +542,7 @@ body[data-sc=twin] #twin{opacity:1;visibility:visible}
 .prog{position:fixed;left:0;top:0;height:3px;background:var(--pc,var(--ac));width:0;z-index:9;transition:width .5s,background .5s}
 </style>
 <div class="prog" id="prog"></div>
-<nav class="nav"><span id="lkb"></span><span id="cnt"></span><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></nav>
+<nav class="nav"><span id="lkb"></span><a id="ngss-diy-footer-link" class="ngss-footer-link" href="so101.html" target="_blank" rel="noopener noreferrer">Open DIY in a new tab ↗</a><a id="ngss-board-footer-link" class="ngss-footer-link" href="https://gserobotics.com/bulletin-board.html?view=ngss&amp;v=footer-links" target="_blank" rel="noopener noreferrer">Open board in a new tab ↗</a><span id="cnt"></span><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></nav>
 
 <style>
 #ngss-board-slide{display:none;position:fixed;inset:0;background:var(--bg);overflow:hidden}
@@ -564,14 +564,14 @@ body[data-sc=bulletin] .cv,.preparing-ngss-board .cv{visibility:hidden}
 #ngss-board-frame{display:block;width:100%;height:100%;border:0;background:var(--bg)}
 #ngss-board-pane:not([data-ready]) #ngss-board-frame{visibility:hidden}
 #ngss-board-pending{position:absolute;top:14px;left:0;margin:0;color:var(--mu);font:500 14px/1.4 Inter,system-ui,sans-serif}
-#ngss-board-pending a{color:#a9baff}
+
 @media(max-width:700px){#ngss-board-slide{overflow:auto;padding:56px 16px 80px}#ngss-board-slide .ngss-board-inner{position:static;width:auto;height:auto;transform:none}#ngss-board-slide .ngss-board-header{position:static;width:auto;transform:none;margin:0 0 16px}#ngss-board-slide h2{font-size:30px}#ngss-board-slide .ngss-board-description{font-size:15px;line-height:1.4}#ngss-board-pane{position:relative;left:auto;top:auto;width:100%;height:max(480px,calc(100dvh - 250px))}}
 </style>
 <section id="ngss-board-slide" aria-labelledby="ngss-board-title">
   <div class="ngss-board-inner">
     <div class="ngss-board-header"><h2 id="ngss-board-title">Community Bulletin Board</h2><p class="ngss-board-description">Share an idea, ask a question, leave a comment, or find collaborators for a robotics project.</p>
     <details id="ngss-new-post-menu"><summary id="ngss-new-post">+ New post</summary><div class="ngss-post-options" aria-label="Choose a post category"><button type="button" data-category="Idea">Idea</button><button type="button" data-category="Question">Question</button><button type="button" data-category="Comment">Comment</button><button type="button" data-category="Let’s collaborate">Let’s collaborate</button></div></details></div>
-    <div id="ngss-board-pane"><p id="ngss-board-pending" role="status">Loading posts… <a href="https://gserobotics.com/bulletin-board.html?view=ngss&amp;v=steady-board" target="_blank" rel="noopener noreferrer">Open board in a new tab ↗</a></p><iframe id="ngss-board-frame" title="Community Bulletin Board" data-src="https://gserobotics.com/bulletin-board.html?view=ngss&amp;v=steady-board"></iframe></div>
+    <div id="ngss-board-pane"><p id="ngss-board-pending" role="status">Loading posts…</p><iframe id="ngss-board-frame" title="Community Bulletin Board" data-src="https://gserobotics.com/bulletin-board.html?view=ngss&amp;footer=deck&amp;v=footer-links"></iframe></div>
   </div>
 </section>
 <style>/* DIY slide uses the same dark surface, spacing and card geometry as page 17. */
@@ -667,7 +667,7 @@ body[data-sc=build-so101] #ngss-contents{top:12px;right:clamp(16px,5vw,80px)}
 <input class="guide-choice" type="radio" name="diy-view" id="diy-print-tab" checked aria-label="Printing instructions">
 <input class="guide-choice" type="radio" name="diy-view" id="diy-assembly-tab" aria-label="Assembly instructions">
 <header class="guide-sidebar"><div><p class="eyebrow">From printed parts to a working robot</p><h1>DIY · Build SO-101</h1><p class="intro">Build the SO-101 from scratch: 3D-print the plastic links, motor holders and gripper, then add the motors and electronics. Once the Leader and Follower are assembled, use Follow Me to calibrate them and start moving the robot.</p></div>
-<div class="guide-tabs"><label class="tab" for="diy-print-tab">Printing instructions</label><label class="tab" for="diy-assembly-tab">Assembly instructions</label><span class="spacer"></span><a href="so101.html" target="_blank" rel="noopener noreferrer">Open guide ↗</a></div></header>
+<div class="guide-tabs"><label class="tab" for="diy-print-tab">Printing instructions</label><label class="tab" for="diy-assembly-tab">Assembly instructions</label></div></header>
 <section class="guide-view" id="printing" aria-label="Printing instructions">
 <div class="card"><h3>1. Download the complete print files</h3><p>Start with the two pre-arranged model sets: <b>Leader</b> (the arm you move by hand) and <b>Follower</b> (the arm that copies your movement). If you are building both, download both sets for the printer you will use.</p><p class="small">Choose the layout that matches your printer's build plate. ZIP files contain the STL model; extract them before opening the model in your slicer.</p>
 <details><summary>Choose a printer and download its files</summary><div class="printer-list"><div class="printer-card"><img src="so101/media/printers/ender.webp" alt="Creality Ender-3 family 3D printer"><div><h4>Creality Ender-3 family</h4><p class="small">220 × 220 mm · Ender layout</p><div class="download-row"><a class="dl" href="so101/STL/SO101/Leader/Ender_Leader_SO101.zip" download>Leader · ZIP <span aria-hidden="true">↓</span></a><a class="dl" href="so101/STL/SO101/Follower/Ender_Follower_SO101.zip" download>Follower · ZIP <span aria-hidden="true">↓</span></a></div></div></div><div class="printer-card"><img src="so101/media/printers/prusa.webp" alt="Original Prusa MK4 3D printer"><div><h4>Original Prusa MK4</h4><p class="small">250 × 210 mm · Prusa / UP layout 205 × 250</p><div class="download-row"><a class="dl" href="so101/STL/SO101/Leader/Prusa_Leader_SO101.stl" download>Leader · STL <span aria-hidden="true">↓</span></a><a class="dl" href="so101/STL/SO101/Follower/Prusa_Follower_SO101.stl" download>Follower · STL <span aria-hidden="true">↓</span></a></div></div></div><div class="printer-card"><img src="so101/media/printers/bambu.webp" alt="Bambu Lab A1 mini 3D printer"><div><h4>Bambu Lab A1 mini</h4><p class="small">180 × 180 mm · A1 mini layout</p><div class="download-row"><a class="dl" href="so101/STL/SO101/Leader/BambuLabA1mini_Leader_SO101.stl" download>Leader · STL <span aria-hidden="true">↓</span></a><a class="dl" href="so101/STL/SO101/Follower/BambuLabA1mini_Follower_SO101.stl" download>Follower · STL <span aria-hidden="true">↓</span></a></div></div></div></div></details>
