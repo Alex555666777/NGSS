@@ -6,6 +6,7 @@
 <title>NGSS Robotics · Whiteboard Wiping</title>
 <meta name="description" content="The Stanford GSE SO-101 workshop: a focused NGSS tour of the whiteboard wiping task.">
 
+<script>if(location.hash==="#bulletin-board"&&performance.getEntriesByType("navigation")[0]?.type!=="reload")document.documentElement.classList.add("preparing-ngss-board");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
@@ -546,7 +547,7 @@ body[data-sc=twin] #twin{opacity:1;visibility:visible}
 <style>
 #ngss-board-slide{display:none;position:fixed;inset:0;background:var(--bg);overflow:hidden}
 body[data-sc=bulletin] #ngss-board-slide{display:block}
-body[data-sc=bulletin] .cv{visibility:hidden}
+body[data-sc=bulletin] .cv,.preparing-ngss-board .cv{visibility:hidden}
 #ngss-board-slide .ngss-board-inner{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k))}
 #ngss-board-slide .ngss-board-header{position:absolute;left:84px;top:50%;width:530px;transform:translateY(-50%)}
 #ngss-board-slide h2{font:600 36px/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em;color:var(--board-accent);margin:0 0 8px}
@@ -559,14 +560,18 @@ body[data-sc=bulletin] .cv{visibility:hidden}
 #ngss-new-post-menu:not([open]) .ngss-post-options{display:none}
 .ngss-post-options button{background:transparent;color:var(--ink);border:0;text-align:left;padding:8px 10px;border-radius:6px;font:500 14px Inter,system-ui}
 .ngss-post-options button:hover,.ngss-post-options button:focus-visible{background:#1a2437}
-#ngss-board-frame{position:absolute;left:680px;top:80px;width:900px;height:740px;border:0;background:var(--bg)}
-@media(max-width:700px){#ngss-board-slide{overflow:auto;padding:56px 16px 80px}#ngss-board-slide .ngss-board-inner{position:static;width:auto;height:auto;transform:none}#ngss-board-slide .ngss-board-header{position:static;width:auto;transform:none;margin:0 0 16px}#ngss-board-slide h2{font-size:30px}#ngss-board-slide .ngss-board-description{font-size:15px;line-height:1.4}#ngss-board-frame{position:static;width:100%;height:max(480px,calc(100dvh - 250px))}}
+#ngss-board-pane{position:absolute;left:680px;top:80px;width:900px;height:740px;background:var(--bg)}
+#ngss-board-frame{display:block;width:100%;height:100%;border:0;background:var(--bg)}
+#ngss-board-pane:not([data-ready]) #ngss-board-frame{visibility:hidden}
+#ngss-board-pending{position:absolute;top:14px;left:0;margin:0;color:var(--mu);font:500 14px/1.4 Inter,system-ui,sans-serif}
+#ngss-board-pending a{color:#a9baff}
+@media(max-width:700px){#ngss-board-slide{overflow:auto;padding:56px 16px 80px}#ngss-board-slide .ngss-board-inner{position:static;width:auto;height:auto;transform:none}#ngss-board-slide .ngss-board-header{position:static;width:auto;transform:none;margin:0 0 16px}#ngss-board-slide h2{font-size:30px}#ngss-board-slide .ngss-board-description{font-size:15px;line-height:1.4}#ngss-board-pane{position:relative;left:auto;top:auto;width:100%;height:max(480px,calc(100dvh - 250px))}}
 </style>
 <section id="ngss-board-slide" aria-labelledby="ngss-board-title">
   <div class="ngss-board-inner">
     <div class="ngss-board-header"><h2 id="ngss-board-title">Community Bulletin Board</h2><p class="ngss-board-description">Share an idea, ask a question, leave a comment, or find collaborators for a robotics project.</p>
     <details id="ngss-new-post-menu"><summary id="ngss-new-post">+ New post</summary><div class="ngss-post-options" aria-label="Choose a post category"><button type="button" data-category="Idea">Idea</button><button type="button" data-category="Question">Question</button><button type="button" data-category="Comment">Comment</button><button type="button" data-category="Let’s collaborate">Let’s collaborate</button></div></details></div>
-    <iframe id="ngss-board-frame" title="Community Bulletin Board" data-src="https://gserobotics.com/bulletin-board.html?view=ngss&amp;v=ngss-attachment-labels"></iframe>
+    <div id="ngss-board-pane"><p id="ngss-board-pending" role="status">Loading posts… <a href="https://gserobotics.com/bulletin-board.html?view=ngss&amp;v=steady-board" target="_blank" rel="noopener noreferrer">Open board in a new tab ↗</a></p><iframe id="ngss-board-frame" title="Community Bulletin Board" data-src="https://gserobotics.com/bulletin-board.html?view=ngss&amp;v=steady-board"></iframe></div>
   </div>
 </section>
 <style>/* DIY slide uses the same dark surface, spacing and card geometry as page 17. */
@@ -691,7 +696,7 @@ const R=document.documentElement,B=document.body;
 const boardFrame=document.getElementById('ngss-board-frame'),boardMenu=document.getElementById('ngss-new-post-menu'),boardNew=document.getElementById('ngss-new-post');
 let boardReady=false,pendingBoardCategory=null;
 function sendBoardCategory(category){if(!boardReady){pendingBoardCategory=category;return}boardFrame.contentWindow.postMessage({type:'ngss-board-compose',category},'https://gserobotics.com')}
-window.addEventListener('message',e=>{if(e.origin!=='https://gserobotics.com'||e.source!==boardFrame.contentWindow)return;if(e.data?.type==='ngss-board-ready'){boardReady=true;if(pendingBoardCategory){sendBoardCategory(pendingBoardCategory);pendingBoardCategory=null}}else if(e.data?.type==='ngss-board-focus')boardNew.focus()});
+window.addEventListener('message',e=>{if(e.origin!=='https://gserobotics.com'||e.source!==boardFrame.contentWindow)return;if(e.data?.type==='ngss-board-ready'){boardReady=true;boardFrame.parentElement.dataset.ready='';document.getElementById('ngss-board-pending').hidden=true;if(pendingBoardCategory){sendBoardCategory(pendingBoardCategory);pendingBoardCategory=null}}else if(e.data?.type==='ngss-board-focus')boardNew.focus()});
 boardMenu.querySelectorAll('[data-category]').forEach(button=>button.addEventListener('click',()=>{boardMenu.open=false;sendBoardCategory(button.dataset.category)}));
 document.addEventListener('click',e=>{if(boardMenu.open&&!boardMenu.contains(e.target))boardMenu.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&boardMenu.open){boardMenu.open=false;boardNew.focus()}});
@@ -1380,7 +1385,7 @@ sv.innerHTML=d+'</defs>'+p}
 const NB=root=>root.querySelectorAll('p,li small,li em,.rows span,.pt span,.sg li,.nr p,.st p,.tg p,.b,.nt,h1,h2').forEach(el=>{if(el.dataset.nb||el.closest('#bbv'))return;el.dataset.nb=1;const ts=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(n.textContent.trim())ts.push(n);if(!ts.length||el.textContent.trim().split(/\s+/).length<4)return;const t=ts[ts.length-1],i=t.textContent.replace(/\s+$/,'').lastIndexOf(' ');if(i>0)t.textContent=t.textContent.slice(0,i)+'\u00a0'+t.textContent.slice(i+1);else if(ts.length>1){const u=ts[ts.length-2],j=u.textContent.replace(/\s+$/,'').lastIndexOf(' ');if(j>0&&/\s$/.test(u.textContent)===false)u.textContent=u.textContent.slice(0,j)+'\u00a0'+u.textContent.slice(j+1)}});
 new MutationObserver(()=>NB(document.querySelector('.cv'))).observe(document.querySelector('.cv'),{childList:true,subtree:true});
 window.deckNav={go:i=>show(i),cur:()=>cur,last:()=>steps.length-1};
-fit();build();show(['#build-so101','#printing','#assembly'].includes(location.hash)?steps.findIndex(s=>s.k==='build'):location.hash==='#bulletin-board'&&performance.getEntriesByType('navigation')[0]?.type!=='reload'?steps.findIndex(s=>s.k==='board'):0);NB(document.querySelector('.cv'));qnet();document.fonts&&document.fonts.ready.then(qnet);
+fit();build();show(['#build-so101','#printing','#assembly'].includes(location.hash)?steps.findIndex(s=>s.k==='build'):location.hash==='#bulletin-board'&&performance.getEntriesByType('navigation')[0]?.type!=='reload'?steps.findIndex(s=>s.k==='board'):0);R.classList.remove('preparing-ngss-board');NB(document.querySelector('.cv'));qnet();document.fonts&&document.fonts.ready.then(qnet);
 }
 </script>
 </body>
