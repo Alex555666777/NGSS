@@ -576,6 +576,8 @@ body[data-sc=build-so101] .cv{visibility:hidden}
 body[data-sc=build-so101] #ngss-contents{top:12px;right:clamp(16px,5vw,80px)}
 .build-guide{max-width:1440px;margin:auto;color:#b9c2d1;font:14px/1.65 Inter,system-ui,sans-serif;display:grid;grid-template-columns:minmax(230px,.29fr) minmax(0,.71fr);grid-template-areas:"intro content" ". credits";gap:16px clamp(24px,4vw,70px);align-items:start}
 .build-guide .guide-sidebar{grid-area:intro;position:sticky;top:10px;align-self:start}
+#ngss-build-slide .guide-sidebar h1{font:600 30px/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em}
+@media(min-width:821px){#ngss-build-slide .guide-sidebar{top:50dvh;margin-top:calc(50dvh - clamp(30px,4.5vw,65px));transform:translateY(-50%)}#ngss-build-slide .guide-sidebar h1{font-size:clamp(24px,calc(36px * var(--k,1)),36px)}}
 .build-guide .guide-view{grid-area:content}
 .build-guide .source{grid-area:credits}
 .build-guide .guide-tabs .spacer{display:none}
