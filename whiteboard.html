@@ -309,14 +309,12 @@ article[data-k=learn2] .rows b small{font-size:12px;line-height:1.3}
 <h1>Robotics is where the STEM subjects meet.</h1>
 <p class="b">The robot needs what schools already teach.</p>
 <div class="qg" id="qg"><svg class="qnet" id="qnet"></svg><span class="T">Computer science</span><span class="S">Physics</span><span class="T">Math</span><span class="A">Geometry</span><span class="L">Statistics</span><span class="A">Engineering</span></div>
+<p class="pl">SO-101 workshop · one robot, one task</p>
 <div class="pick wait" id="pick">
-<button data-r="cup" aria-pressed="true"><img alt="" data-t="arm"><b>Whiteboard Wiper</b><small>Robot arm</small></button>
-<button data-r="drone" aria-pressed="false" hidden><img alt="" data-t="drone"><b>Garden Scout</b><small>Drone</small></button>
-<button data-r="rover" aria-pressed="false" hidden><img alt="" data-t="rover"><b>Hallway Courier</b><small>Delivery robot</small></button>
+<button data-r="cup" aria-pressed="true"><img alt="" data-t="arm"><b>Whiteboard Wiping</b><small>SO-101 robot arm · Begin ↗</small></button>
 </div>
-<p class="pl">Click the robot to begin the tour</p>
+<div class="ng"><div><b>Middle school</b><small>Grades 6–8 · NGSS</small><p><span>MS-PS2-2</span><span>MS-PS3-1</span><span>MS-PS4-2</span><span>MS-ETS1-1 to 4</span></p></div><div><b>High school</b><small>Grades 9–12 · NGSS</small><p class="h"><span>HS-PS2-1</span><span>HS-PS2-3</span><span>HS-PS3-3</span><span>HS-PS4-5</span><span>HS-ETS1-3, -4</span></p></div></div>
 <button type="button" id="wb-board" class="wb-board">Community Bulletin Board</button>
-<div class="ng"><div><b>Middle school</b><small>Grades 6–8 · NGSS</small><p><span>MS-PS2-1</span><span>MS-PS2-2</span><span>MS-PS2-3</span><span>MS-PS4-2</span><span>MS-ETS1-1 to 4</span></p></div><div><b>High school</b><small>Grades 9–12 · NGSS</small><p class="h"><span>HS-PS2-1</span><span>HS-PS2-3</span><span>HS-PS2-5</span><span>HS-PS3-3</span><span>HS-PS4-5</span><span>HS-ETS1-3, -4</span></p></div></div>
 </article>
 
 <article data-k="what">
@@ -473,7 +471,16 @@ body[data-sc=twin] #twin{opacity:1;visibility:visible}
 .pr .nt{font-size:14px;color:var(--mu);margin-top:18px;line-height:1.6}
 .pr .nt b{color:var(--ink);font-weight:500}
 .eq-links{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:1px;font:500 13px/1.4 Inter,system-ui,sans-serif}.eq-links a{color:#a9baff;text-underline-offset:3px}.eq-links a:hover,.eq-links a:focus-visible{color:#fff}
-.wb-board{margin-top:16px;border:1px solid var(--ln);border-radius:9px;padding:10px 14px;color:var(--ink);font:600 15px Inter}.wb-board:hover,.wb-board:focus-visible{border-color:var(--ac)} #rsw{display:none!important} #pick button[hidden]{display:none!important}
+#rsw{display:none!important} #pick button[hidden]{display:none!important}
+#col article[data-k=title] .pick{grid-template-columns:1fr}
+#col article[data-k=title] .pick button{display:grid;grid-template-columns:138px 1fr;grid-template-rows:auto auto;align-content:center;justify-items:start;min-height:92px;padding:9px 20px;text-align:left;column-gap:14px;row-gap:3px}
+#col article[data-k=title] .pick button img{grid-row:1/3;width:128px;height:80px;object-fit:contain;}
+#col article[data-k=title] .pick button b{align-self:end}#col article[data-k=title] .pick button small{align-self:start}
+#col article[data-k=title] .pl{font:400 15px/1.3 Inter,sans-serif;color:var(--mu);margin:95px 0 8px}
+#col article[data-k=title] .pick{margin-top:0}
+#wb-board{display:block;width:100%;margin-top:10px;padding:10px 12px;border:1px solid #e6e6e6;border-radius:10px;background:#111214;color:#fff;font:600 20px/1.2 "Inter Tight",Inter,sans-serif;cursor:pointer}
+#wb-board:hover,#wb-board:focus-visible{background:#232426;border-color:#fff}
+#wb-board:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .eqc ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
 .eqc li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--ln);font-size:17px}
 .eqc li strong{font-weight:600;text-align:right;white-space:nowrap;color:var(--ink)}
