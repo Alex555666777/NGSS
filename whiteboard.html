@@ -307,6 +307,8 @@ article[data-k=learn2] .rows b small{font-size:12px;line-height:1.3}
 #stg:empty{opacity:0}
 #gen h2{margin-bottom:10px}
 #gen article[data-k=sum] h2:has(.sum-example-note){width:610px;text-wrap:wrap}
+#gen .sum-task{font:400 16px/1.35 Inter,system-ui;color:var(--ink);margin:0 0 5px}
+#gen .sum-task b{font-weight:600}
 #gen .sum-lesson-line{display:block;white-space:nowrap}
 #col article[data-k=sum].on{z-index:7}
 #gen .sum-example-note{display:block;white-space:nowrap;margin-top:5px;color:#ff5137;font-size:.60em;font-weight:600;letter-spacing:0}
@@ -333,6 +335,7 @@ article[data-k=learn2] .rows b small{font-size:12px;line-height:1.3}
 <h1>Robotics is where the STEM subjects meet.</h1>
 <p class="b">The robot needs what schools already teach.</p>
 <div class="qg" id="qg"><svg class="qnet" id="qnet"></svg><span class="T">Computer science</span><span class="S">Physics</span><span class="T">Math</span><span class="A">Geometry</span><span class="L">Statistics</span><span class="A">Engineering</span></div>
+<p class="wb-cover-task"><b>Task:</b> Pick up the eraser and wipe the whiteboard on the table until the marks are gone.</p>
 <div class="pick wait" id="pick">
 <button data-r="cup" aria-pressed="true"><img alt="" data-t="arm"><b>Whiteboard Wiping</b><small>SO-101 robot arm · Begin ↗</small></button>
 </div>
@@ -500,7 +503,9 @@ body[data-sc=twin] #twin{opacity:1;visibility:visible}
 #col article[data-k=title] .pick button img{grid-row:1/3;width:128px;height:80px;object-fit:contain;}
 #col article[data-k=title] .pick button b{align-self:end}#col article[data-k=title] .pick button small{align-self:start}
 #col article[data-k=title] .pl{font:400 15px/1.3 Inter,sans-serif;color:var(--mu);margin:95px 0 8px}
-#col article[data-k=title] .pick{margin-top:95px}
+#col article[data-k=title] .wb-cover-task{margin:74px 0 5px;color:var(--mu);font:400 12.5px/16px Inter,system-ui;white-space:nowrap}
+#col article[data-k=title] .wb-cover-task b{color:var(--ink);font-weight:600}
+#col article[data-k=title] .pick{margin-top:0}
 #wb-board{display:block;width:100%;margin-top:38px;padding:10px 12px;border:1px solid #e6e6e6;border-radius:10px;background:#111214;color:#fff;font:600 20px/1.2 "Inter Tight",Inter,sans-serif;cursor:pointer}
 #wb-board:hover,#wb-board:focus-visible{background:#232426;border-color:#fff}
 #wb-board:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -967,7 +972,7 @@ const n=RB.stops.length;
 gen.innerHTML=RB.stops.map((s,i)=>`<article data-k="s${i}" class="${RB.ps[i]}"><p class="kk">${KS.map(k=>`<b class="${k}${k===RB.ps[i]?' on':''}">${KN[k]}</b>`).join('')}</p><p class="ki">${RB.name} · ${i+1} of ${n} · ${s.kick}</p><h2>${s.title}</h2>${egRow(s)}<div class="nr">${s.rows.map((r,j)=>`<div><i>${j+1}</i><p><b>${r[0]}</b><em>${r[1]}</em>${r[2]}</p></div>`).join('')}</div><div class="st">${egStd(s).map(g=>`<div><em class="${g[0].startsWith('Gr 9')?'hs':''}">${g[0]}</em><p><b>${g[1]}</b> · ${g[2]} · ${g[3]}</p></div>`).join('')}</div>${lkf(s)?`<p class="lkn">Links to: ${lkf(s)}</p>`:''}</article>`).join('')+
 `<article data-k="price" class="pr"><h2>${RB.name}</h2><p class="b">${RB.price.sub}<small class="pms">+ one Mac mini, shared by multiple teams</small></p><div class="eqc"><ul>${priceUl(RB.price.ul)}</ul></div><p class="nt"><b>Basic supplies for every project:</b> cardboard, tape, a protractor, a flashlight, a phone and a ruler.</p></article>`+
 `<article data-k="safe"><p class="ki">Before a project starts</p><h2>The essentials.</h2><p class="b">Software, privacy, security and safety: what to confirm with the school/learning institution, and how to lower each risk.</p></article>`+
-`<article data-k="sum"><p class="ki">${RB.name} · Contents</p><h2>${rk==='cup'?'<span class="sum-lesson-line">Wiping one board takes eight lessons.</span><span class="sum-example-note">(Examples for inspiration only)</span>':RB.sumT}</h2><p class="lg">Click a lesson to open it.</p><ol class="sum">${sumRows()}</ol></article>`;
+`<article data-k="sum"><p class="ki">${RB.name} · Contents</p><h2>${rk==='cup'?'<span class="sum-lesson-line">Wiping one board takes eight lessons.</span><span class="sum-example-note">(Examples for inspiration only)</span>':RB.sumT}</h2>${rk==='cup'?'<p class="sum-task"><b>Task:</b> Pick up the eraser and wipe the whiteboard on the table until the marks are gone.</p>':''}<p class="lg">Click a lesson to open it.</p><ol class="sum">${sumRows()}</ol></article>`;
 document.querySelector('article[data-k=learn2]').classList.toggle('actoff',!!RB.lrn.off);document.getElementById('wk').textContent=`${RB.name} · what makes it a robot`;
 document.querySelectorAll('#pick button,#bots button,#rsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===rk));
 const W=RB.W;
