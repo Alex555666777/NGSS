@@ -1309,7 +1309,7 @@ document.addEventListener('click',e=>{if(!tocPanel.hidden&&!tocRoot.contains(e.t
 const show=i=>{
 cur=(i+steps.length)%steps.length;const s=steps[cur];
 tocRoot.hidden=false;if(!tocPanel.hidden)toggleContents(false);
-document.getElementById('ngss-lesson-example').hidden=!(rk==='cup'&&(s.k==='sum'||/^s\d+$/.test(s.k)));
+document.getElementById('ngss-lesson-example').hidden=!(rk==='cup'&&(s.k==='sum'||s.k==='twin'||/^s\d+$/.test(s.k)));
 if(s.k==='title')requestAnimationFrame(qnet);if(s.sc==='bulletin'){const frame=document.getElementById('ngss-board-frame');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;}
 if(s.sc==='twin'&&B.dataset.sc!=='twin'){intro=performance.now();AUTO=true;aph=-1;orb=0;Object.assign(LY,{env:true,sens:true,depth:false,lab:true});applyLY();syncBtn()}
 B.dataset.sc=s.sc||'z';
