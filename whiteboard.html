@@ -34,6 +34,10 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 #ngss-contents-toggle,#ngss-contents-close{border:1px solid #374560;border-radius:8px;background:#101725;color:#e1e8ff;line-height:1.3}
 #ngss-contents-toggle{display:flex;gap:.55em;align-items:center;margin-left:auto;padding:10px 14px;font-size:16px}
 #ngss-contents-toggle span{color:#a5b7ff}
+.ngss-contents-row{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+#ngss-lesson-example{color:#ff5137;font:600 14px/1.3 Inter,system-ui,sans-serif;white-space:nowrap;text-align:right}
+#ngss-lesson-example[hidden]{display:none}
+@media(max-width:800px){.ngss-contents-row{gap:9px}#ngss-lesson-example{font-size:11px}}
 #ngss-contents-panel{position:absolute;top:56px;right:0;width:600px;padding:22px;border:1px solid #313c50;border-radius:13px;background:rgba(9,13,21,.91);backdrop-filter:blur(5px);box-shadow:0 12px 46px #0009}
 .ngss-toc-head{display:flex;align-items:center;gap:12px;border-bottom:1px solid #30394b;padding-bottom:13px;margin-bottom:10px}
 .ngss-toc-head h2{font-size:25px;color:#e9edf4;text-wrap:nowrap}
@@ -316,7 +320,7 @@ article[data-k=learn2] .rows b small{font-size:12px;line-height:1.3}
 #gen .sum-task b{font-weight:600}
 #gen .sum-lesson-line{display:block;white-space:nowrap}
 #col article[data-k=sum].on{z-index:7}
-#gen .sum-example-note{display:block;white-space:nowrap;margin-top:5px;color:#ff5137;font-size:16px;font-weight:600;letter-spacing:0}
+
 #gen .lkn{margin-top:8px}
 #col #gen article.on{transform:translateY(calc(-50% + 22px)) scale(var(--ks,1));transform-origin:0 50%}
 :root{--EG:#5fe08a}
@@ -686,7 +690,9 @@ body[data-sc=build-so101] .cv{visibility:hidden}
 <details><summary>Mechanical assembly sequence</summary><ol class="steps"><li><b>Base / shoulder pan · Motor 1</b><p>Fit the first servo and holder into the base. Install the horns and attach the rotating shoulder.</p></li><li><b>Shoulder lift · Motor 2</b><p>Fit the second servo into the shoulder holder. Attach the upper arm to the horns.</p></li><li><b>Elbow flex · Motor 3</b><p>Seat the elbow servo in the upper arm; fit the horns and join the forearm.</p></li><li><b>Wrist flex · Motor 4</b><p>Slide the wrist motor holder onto the forearm, install the servo and horns.</p></li><li><b>Wrist roll · Motor 5</b><p>Install the wrist servo and single horn; join the wrist assembly to motor 4.</p></li><li><b>End effector · Motor 6</b><p>For the Follower, install the gripper body and moving jaw. For the Leader, install the handle and trigger. Use the corresponding arm-specific printed parts.</p></li><li><b>Controller and wiring</b><p>Attach the bus controller to the base. Connect motor 1 to the controller and chain the servos using the 3-pin leads as shown in the official guide. Secure cables so they cannot snag or pull out during motion.</p></li></ol></details><p class="small"><a href="so101/references/assembly.html" target="_blank" rel="noopener noreferrer">Illustrated mechanical assembly reference ↗</a> (horn alignment and screw locations).</p></div><div class="card"><h3>4. Bring the robot to life</h3><p>Clamp both arms securely. Check fasteners, cable clearances, voltages and motor IDs. Use Follow Me for software setup, calibration, teleoperation and your first project. Keep hands clear; stop power immediately if any joint binds.</p><a class="dl follow-cta" href="https://gserobotics.com/" target="_blank" rel="noopener noreferrer">Open Follow Me run sheet ↗</a></div></div></section><details class="source"><summary>Sources, licenses and photo credits</summary><p><b>Source and license.</b> Original SO-101 designs, print layouts and arm images by TheRobotStudio and contributors, in collaboration with Hugging Face; distributed under the <a href="so101/LICENSE" target="_blank" rel="noopener noreferrer">Apache 2.0 license ↗</a>. Original files are unchanged; Ender models are packaged in ZIP containers for download. Snapshot: <a href="https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96" target="_blank" rel="noopener noreferrer">TheRobotStudio/SO-ARM100 · 141aea7 ↗</a>.</p><p><a href="https://github.com/Alex555666777/NGSS/tree/main/so101" target="_blank" rel="noopener noreferrer">Our local model repository ↗</a> · <a href="https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96/STL/SO101/Individual/SO101%20Assembly.stl" target="_blank" rel="noopener noreferrer">Full assembly STL reference (upstream, not a print layout) ↗</a> · <a href="https://github.com/TheRobotStudio/SO-ARM100/tree/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO101" target="_blank" rel="noopener noreferrer">Optional CAD/STEP design files ↗</a></p><p>Printer photographs: <a href="so101/media/printers/README.md" target="_blank" rel="noopener noreferrer">image attribution and licenses ↗</a> (Wikimedia Commons).</p></details>
 </main><script>(()=>{const root=document.currentScript.previousElementSibling;function select(){if(location.hash==='#assembly')root.querySelector('#diy-assembly-tab').checked=true;else if(location.hash==='#printing')root.querySelector('#diy-print-tab').checked=true}select();window.addEventListener('hashchange',select)})();</script></section>
 <div id="ngss-contents" hidden>
+  <div class="ngss-contents-row"><span id="ngss-lesson-example" hidden>Examples for inspiration only</span>
   <button id="ngss-contents-toggle" type="button" aria-controls="ngss-contents-panel" aria-expanded="false"><span aria-hidden="true">☰</span> Contents</button>
+  </div>
   <section id="ngss-contents-panel" aria-labelledby="ngss-contents-heading" hidden>
     <div class="ngss-toc-head"><h2 id="ngss-contents-heading">Contents</h2><span id="ngss-contents-tour"></span><button id="ngss-contents-close" type="button" aria-label="Close contents">×</button></div>
     <ol id="ngss-contents-list"></ol>
@@ -1108,7 +1114,7 @@ const n=RB.stops.length;
 gen.innerHTML=RB.stops.map((s,i)=>`<article data-k="s${i}" class="${RB.ps[i]}"><p class="kk">${KS.map(k=>`<b class="${k}${k===RB.ps[i]?' on':''}">${KN[k]}</b>`).join('')}</p><p class="ki">${RB.name} · Lesson ${i+1} of ${n}</p><h2>${slideTitle("s"+i,s.kick)}</h2><p class="slide-subtitle">${s.title}</p>${egRow(s)}<div class="nr">${s.rows.map((r,j)=>`<div><i>${j+1}</i><p><b>${r[0]}</b><em>${r[1]}</em>${r[2]}</p></div>`).join('')}</div><div class="st">${egStd(s).map(g=>`<div><em class="${g[0].startsWith('Gr 9')?'hs':''}">${g[0]}</em><p><b>${g[1]}</b> · ${g[2]} · ${g[3]}</p></div>`).join('')}</div>${lkf(s)?`<p class="lkn">Links to: ${lkf(s)}</p>`:''}</article>`).join('')+
 `<article data-k="price" class="pr"><h2>${slideTitle("price")}</h2><p class="slide-subtitle">${RB.name}</p><p class="b">${RB.price.sub}<small class="pms">+ one Mac mini, shared by multiple teams</small></p><div class="eqc"><ul>${priceUl(RB.price.ul)}</ul></div><p class="nt"><b>Basic supplies for every project:</b> cardboard, tape, a protractor, a flashlight, a phone and a ruler.</p></article>`+
 `<article data-k="safe"><h2>${slideTitle("safe")}</h2><p class="slide-subtitle">The essentials before a project starts.</p><p class="b">Software, privacy, security and safety: what to confirm with the school/learning institution, and how to lower each risk.</p></article>`+
-`<article data-k="sum"><h2>${slideTitle("sum")}</h2><p class="slide-subtitle sum-subtitle">${rk==='cup'?'<span class="sum-lesson-line">Wiping one board takes eight lessons.</span><span class="sum-example-note">(Examples for inspiration only)</span>':RB.sumT}</p>${rk==='cup'?'<p class="sum-task"><b>Task:</b> Pick up the eraser and wipe the whiteboard on the table until the marks are gone.</p>':''}<p class="lg">Click a lesson to open it.</p><ol class="sum">${sumRows()}</ol></article>`;
+`<article data-k="sum"><h2>${slideTitle("sum")}</h2><p class="slide-subtitle sum-subtitle">${rk==='cup'?'<span class="sum-lesson-line">Wiping one board takes eight lessons.</span>':RB.sumT}</p>${rk==='cup'?'<p class="sum-task"><b>Task:</b> Pick up the eraser and wipe the whiteboard on the table until the marks are gone.</p>':''}<p class="lg">Click a lesson to open it.</p><ol class="sum">${sumRows()}</ol></article>`;
 document.querySelector('article[data-k=learn2]').classList.toggle('actoff',!!RB.lrn.off);document.querySelectorAll('[data-slide-title]').forEach(el=>el.textContent=slideTitle(el.dataset.slideTitle));
 document.querySelectorAll('#pick button,#bots button,#rsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===rk));
 const W=RB.W;
@@ -1303,6 +1309,7 @@ document.addEventListener('click',e=>{if(!tocPanel.hidden&&!tocRoot.contains(e.t
 const show=i=>{
 cur=(i+steps.length)%steps.length;const s=steps[cur];
 tocRoot.hidden=false;if(!tocPanel.hidden)toggleContents(false);
+document.getElementById('ngss-lesson-example').hidden=!(rk==='cup'&&(s.k==='sum'||/^s\d+$/.test(s.k)));
 if(s.k==='title')requestAnimationFrame(qnet);if(s.sc==='bulletin'){const frame=document.getElementById('ngss-board-frame');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;}
 if(s.sc==='twin'&&B.dataset.sc!=='twin'){intro=performance.now();AUTO=true;aph=-1;orb=0;Object.assign(LY,{env:true,sens:true,depth:false,lab:true});applyLY();syncBtn()}
 B.dataset.sc=s.sc||'z';
