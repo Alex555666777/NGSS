@@ -319,6 +319,7 @@ article[data-k=learn2] .rows b small{font-size:12px;line-height:1.3}
 #gen .sum-task{font:400 16px/1.35 Inter,system-ui;color:var(--ink);margin:0 0 5px}
 #gen .sum-task b{font-weight:600}
 #gen .sum-lesson-line{display:block;white-space:nowrap}
+#gen .sum-example-note{display:block;white-space:nowrap;margin-top:5px;color:#ff5137;font-size:16px;font-weight:600;letter-spacing:0}
 #col article[data-k=sum].on{z-index:7}
 
 #gen .lkn{margin-top:8px}
@@ -1114,7 +1115,7 @@ const n=RB.stops.length;
 gen.innerHTML=RB.stops.map((s,i)=>`<article data-k="s${i}" class="${RB.ps[i]}"><p class="kk">${KS.map(k=>`<b class="${k}${k===RB.ps[i]?' on':''}">${KN[k]}</b>`).join('')}</p><p class="ki">${RB.name} · Lesson ${i+1} of ${n}</p><h2>${slideTitle("s"+i,s.kick)}</h2><p class="slide-subtitle">${s.title}</p>${egRow(s)}<div class="nr">${s.rows.map((r,j)=>`<div><i>${j+1}</i><p><b>${r[0]}</b><em>${r[1]}</em>${r[2]}</p></div>`).join('')}</div><div class="st">${egStd(s).map(g=>`<div><em class="${g[0].startsWith('Gr 9')?'hs':''}">${g[0]}</em><p><b>${g[1]}</b> · ${g[2]} · ${g[3]}</p></div>`).join('')}</div>${lkf(s)?`<p class="lkn">Links to: ${lkf(s)}</p>`:''}</article>`).join('')+
 `<article data-k="price" class="pr"><h2>${slideTitle("price")}</h2><p class="slide-subtitle">${RB.name}</p><p class="b">${RB.price.sub}<small class="pms">+ one Mac mini, shared by multiple teams</small></p><div class="eqc"><ul>${priceUl(RB.price.ul)}</ul></div><p class="nt"><b>Basic supplies for every project:</b> cardboard, tape, a protractor, a flashlight, a phone and a ruler.</p></article>`+
 `<article data-k="safe"><h2>${slideTitle("safe")}</h2><p class="slide-subtitle">The essentials before a project starts.</p><p class="b">Software, privacy, security and safety: what to confirm with the school/learning institution, and how to lower each risk.</p></article>`+
-`<article data-k="sum"><h2>${slideTitle("sum")}</h2><p class="slide-subtitle sum-subtitle">${rk==='cup'?'<span class="sum-lesson-line">Wiping one board takes eight lessons.</span>':RB.sumT}</p>${rk==='cup'?'<p class="sum-task"><b>Task:</b> Pick up the eraser and wipe the whiteboard on the table until the marks are gone.</p>':''}<p class="lg">Click a lesson to open it.</p><ol class="sum">${sumRows()}</ol></article>`;
+`<article data-k="sum"><h2>${slideTitle("sum")}</h2><p class="slide-subtitle sum-subtitle">${rk==='cup'?'<span class="sum-lesson-line">Wiping one board takes eight lessons.</span><span class="sum-example-note">(Examples for inspiration only)</span>':RB.sumT}</p>${rk==='cup'?'<p class="sum-task"><b>Task:</b> Pick up the eraser and wipe the whiteboard on the table until the marks are gone.</p>':''}<p class="lg">Click a lesson to open it.</p><ol class="sum">${sumRows()}</ol></article>`;
 document.querySelector('article[data-k=learn2]').classList.toggle('actoff',!!RB.lrn.off);document.querySelectorAll('[data-slide-title]').forEach(el=>el.textContent=slideTitle(el.dataset.slideTitle));
 document.querySelectorAll('#pick button,#bots button,#rsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===rk));
 const W=RB.W;
@@ -1309,7 +1310,7 @@ document.addEventListener('click',e=>{if(!tocPanel.hidden&&!tocRoot.contains(e.t
 const show=i=>{
 cur=(i+steps.length)%steps.length;const s=steps[cur];
 tocRoot.hidden=false;if(!tocPanel.hidden)toggleContents(false);
-document.getElementById('ngss-lesson-example').hidden=!(rk==='cup'&&(s.k==='sum'||s.k==='twin'||/^s\d+$/.test(s.k)));
+document.getElementById('ngss-lesson-example').hidden=!(rk==='cup'&&(s.k==='twin'||/^s\d+$/.test(s.k)));
 if(s.k==='title')requestAnimationFrame(qnet);if(s.sc==='bulletin'){const frame=document.getElementById('ngss-board-frame');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;}
 if(s.sc==='twin'&&B.dataset.sc!=='twin'){intro=performance.now();AUTO=true;aph=-1;orb=0;Object.assign(LY,{env:true,sens:true,depth:false,lab:true});applyLY();syncBtn()}
 B.dataset.sc=s.sc||'z';
