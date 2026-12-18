@@ -3,7 +3,7 @@
 body[data-sc=build-so101] #ngss-build-slide{display:block}
 body[data-sc=build-so101] .cv{visibility:hidden}
 body[data-sc=build-so101] #ngss-contents{top:12px;right:clamp(16px,5vw,80px)}
-.build-guide{max-width:1440px;margin:auto;color:#b9c2d1;font:14px/1.65 Inter,system-ui,sans-serif;display:grid;grid-template-columns:minmax(230px,.29fr) minmax(0,.71fr);grid-template-areas:"intro content" ". credits";gap:16px clamp(24px,4vw,70px);align-items:start}
+.build-guide{max-width:1440px;margin:auto;color:#a5afbf;font:400 13.5px/1.6 Inter,system-ui,sans-serif;display:grid;grid-template-columns:minmax(230px,.29fr) minmax(0,.71fr);grid-template-areas:"intro content" ". credits";gap:16px clamp(24px,4vw,70px);align-items:start}
 .build-guide .guide-sidebar{grid-area:intro;position:sticky;top:10px;align-self:start}
 .build-guide .guide-view{grid-area:content}
 .build-guide .source{grid-area:credits}
@@ -13,14 +13,14 @@ body[data-sc=build-so101] #ngss-contents{top:12px;right:clamp(16px,5vw,80px)}
 .build-guide *{box-sizing:border-box;min-width:0}
 .build-guide h1,.build-guide h2,.build-guide h3,.build-guide h4{margin:0;color:#e9edf4;font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.15;letter-spacing:-.012em;font-weight:600}
 .build-guide h1{font-size:clamp(26px,2.25vw,36px);line-height:1.08;letter-spacing:-.025em;margin:7px 0 9px}
-.build-guide .guide-view .card>h3{font-size:19px;margin:0 0 10px;color:#7eaaff}
-.build-guide h4{font-size:16px;margin:0 0 4px}
-.build-guide p{margin:0 0 13px}
+.build-guide .guide-view .card>h3{font-size:18px;font-weight:500;margin:0 0 10px;color:#7eaaff}
+.build-guide h4{font-size:15px;font-weight:500;margin:0 0 4px}
+.build-guide p{margin:0 0 13px}.build-guide p b,.build-guide li b{font-weight:600}
 .build-guide a{color:#aabaff;text-underline-offset:3px}
 .build-guide a:hover{color:#fff}
 .build-guide a:focus-visible,.build-guide summary:focus-visible{outline:2px solid #7b96ff;outline-offset:3px}
 .build-guide .eyebrow{color:#7b96ff;font-size:11px;letter-spacing:.17em;font-weight:600;text-transform:uppercase}
-.build-guide .intro{color:#aab3c4;font-size:15px;line-height:1.65}
+.build-guide .intro{color:#98a3b4;font-size:14px;line-height:1.6}
 .build-guide .guide-tabs{display:grid;grid-template-columns:max-content max-content;justify-content:start;justify-items:start;align-items:center;gap:6px;margin:15px 0 20px}
 .build-guide .guide-tabs .tab{font-size:11.5px;line-height:1.25;padding:7px 8px;white-space:nowrap}
 .build-guide .guide-tabs>a{grid-column:1/-1}
@@ -52,7 +52,7 @@ body[data-sc=build-so101] #ngss-contents{top:12px;right:clamp(16px,5vw,80px)}
 .build-guide .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
 .build-guide .specs div{border:1px solid #2a313d;background:#10141b;border-radius:8px;padding:8px}
 .build-guide .specs b{display:block;font-size:17px}
-.build-guide .specs small,.build-guide .small{color:#aab3c4;font-size:12px}
+.build-guide .specs small,.build-guide .small{color:#98a3b4;font-size:12px}
 .build-guide .printer-list{display:grid;gap:12px;margin:15px 0}
 .build-guide .printer-card{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;border:1px solid #2a313d;border-radius:10px;padding:8px;background:#10141b}
 .build-guide .printer-card img{width:96px;height:74px;object-fit:contain;border-radius:6px;background:#07080b}
@@ -79,7 +79,7 @@ body[data-sc=build-so101] #ngss-contents{top:12px;right:clamp(16px,5vw,80px)}
 .build-guide .steps>li{counter-increment:task;position:relative;padding:10px 0 10px 30px;border-bottom:1px solid #232a35}
 .build-guide .steps>li:before{content:counter(task);position:absolute;top:10px;left:0;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#26395f;color:#dce5ff;font-weight:600;font-size:12px}
 .build-guide .steps b{display:block;color:#e9edf4;font-weight:600}
-.build-guide .steps p{margin:5px 0 0;color:#aab3c4;font-size:13px;line-height:1.6}
+.build-guide .steps p{margin:5px 0 0;color:#98a3b4;font-size:13px;line-height:1.55}
 .build-guide pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#dce5ff;background:#07080b;padding:8px;border-radius:6px}
 .build-guide .source{margin-top:15px;color:#aab3c4;font-size:12px}
 @media(max-width:850px){.build-guide .guide-view{grid-template-columns:1fr}.build-guide .guide-tabs .spacer{display:none}}
