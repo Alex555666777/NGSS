@@ -557,6 +557,7 @@ body[data-sc=bulletin] #ngss-board-slide{display:block}
 body[data-sc=bulletin] .cv,.preparing-ngss-board .cv{visibility:hidden}
 #ngss-board-slide .ngss-board-inner{position:absolute;inset:max(0px,calc(var(--ngss-contents-top) + (var(--ngss-contents-height) - 43px) / 2)) 0 68px;width:min(var(--ngss-content-width),calc(100% - 2 * var(--ngss-content-padding)));margin-inline:auto;display:grid;grid-template-columns:var(--ngss-content-columns);column-gap:var(--ngss-content-gap)}
 #ngss-board-slide .ngss-board-header{align-self:center;min-width:0}
+#ngss-board-slide .ngss-board-eyebrow{margin:0 0 8px;color:var(--board-accent);font:600 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase}
 #ngss-board-slide h2{font:600 clamp(24px,calc(36px * var(--k)),36px)/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em;color:var(--board-accent);margin:0 0 8px}
 #ngss-board-slide .ngss-board-description{font:400 14px/1.6 Inter,system-ui,sans-serif;color:#98a3b4;margin:0 0 14px}
 #ngss-new-post-menu{position:relative;display:inline-block}
@@ -576,9 +577,9 @@ body[data-sc=bulletin] .cv,.preparing-ngss-board .cv{visibility:hidden}
 </style>
 <section id="ngss-board-slide" aria-labelledby="ngss-board-title">
   <div class="ngss-board-inner">
-    <div class="ngss-board-header"><h2 id="ngss-board-title">Community Bulletin Board</h2><p class="ngss-board-description">Share an idea, ask a question, leave a comment, or find collaborators for a robotics project.</p>
+    <div class="ngss-board-header"><p class="ngss-board-eyebrow">From workshop to collaboration</p><h2 id="ngss-board-title">Community Bulletin Board</h2><p class="ngss-board-description">Share an idea, ask a question, leave a comment, or find collaborators for a robotics project.</p>
     <details id="ngss-new-post-menu"><summary id="ngss-new-post">+ New post</summary><div class="ngss-post-options" aria-label="Choose a post category"><button type="button" data-category="Idea">Idea</button><button type="button" data-category="Question">Question</button><button type="button" data-category="Comment">Comment</button><button type="button" data-category="Let’s collaborate">Let’s collaborate</button></div></details></div>
-    <div id="ngss-board-pane"><p id="ngss-board-pending" role="status">Loading posts…</p><iframe id="ngss-board-frame" title="Community Bulletin Board" data-src="https://gserobotics.com/bulletin-board.html?view=ngss&amp;footer=deck&amp;v=matching-grid"></iframe></div>
+    <div id="ngss-board-pane"><p id="ngss-board-pending" role="status">Loading posts…</p><iframe id="ngss-board-frame" title="Community Bulletin Board" data-src="https://gserobotics.com/bulletin-board.html?view=ngss&amp;footer=deck&amp;v=early-board"></iframe></div>
   </div>
 </section>
 <style>/* DIY slide uses the same dark surface, spacing and card geometry as page 17. */
@@ -717,6 +718,10 @@ sources.addEventListener('toggle',()=>{
 const R=document.documentElement,B=document.body;
 const boardFrame=document.getElementById('ngss-board-frame'),boardMenu=document.getElementById('ngss-new-post-menu'),boardNew=document.getElementById('ngss-new-post');
 let boardReady=false,pendingBoardCategory=null;
+function prepareBoard(){if(!boardFrame.hasAttribute('src'))boardFrame.src=boardFrame.dataset.src;}
+// Start in the background after the cover can paint; opening the board bypasses this delay.
+function warmBoard(){if(navigator.connection?.saveData)return;if(typeof requestIdleCallback==='function')requestIdleCallback(prepareBoard,{timeout:2000});else setTimeout(prepareBoard,800);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',warmBoard,{once:true});else warmBoard();
 function sendBoardCategory(category){if(!boardReady){pendingBoardCategory=category;return}boardFrame.contentWindow.postMessage({type:'ngss-board-compose',category},'https://gserobotics.com')}
 window.addEventListener('message',e=>{if(e.origin!=='https://gserobotics.com'||e.source!==boardFrame.contentWindow)return;if(e.data?.type==='ngss-board-ready'){boardReady=true;boardFrame.parentElement.dataset.ready='';document.getElementById('ngss-board-pending').hidden=true;if(pendingBoardCategory){sendBoardCategory(pendingBoardCategory);pendingBoardCategory=null}}else if(e.data?.type==='ngss-board-focus')boardNew.focus()});
 boardMenu.querySelectorAll('[data-category]').forEach(button=>button.addEventListener('click',()=>{boardMenu.open=false;sendBoardCategory(button.dataset.category)}));
@@ -1323,7 +1328,7 @@ const show=i=>{
 cur=(i+steps.length)%steps.length;const s=steps[cur];
 tocRoot.hidden=false;if(!tocPanel.hidden)toggleContents(false);
 document.getElementById('ngss-lesson-example').hidden=!(rk==='cup'&&(s.k==='twin'||/^s\d+$/.test(s.k)));
-if(s.k==='title')requestAnimationFrame(qnet);if(s.sc==='bulletin'){const frame=document.getElementById('ngss-board-frame');if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;}
+if(s.k==='title')requestAnimationFrame(qnet);if(s.sc==='bulletin')prepareBoard();
 if(s.sc==='twin'&&B.dataset.sc!=='twin'){intro=performance.now();AUTO=true;aph=-1;orb=0;Object.assign(LY,{env:true,sens:true,depth:false,lab:true});applyLY();syncBtn()}
 B.dataset.sc=s.sc||'z';
 document.querySelectorAll('#col article').forEach(a=>a.classList.toggle('on',a.dataset.k===s.k));
