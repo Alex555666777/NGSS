@@ -21,13 +21,25 @@ body[data-sc=build-so101] #ngss-contents{top:12px;right:clamp(16px,5vw,80px)}
 .build-guide a:focus-visible,.build-guide summary:focus-visible{outline:2px solid #7b96ff;outline-offset:3px}
 .build-guide .eyebrow{color:#7b96ff;font-size:11px;letter-spacing:.17em;font-weight:600;text-transform:uppercase}
 .build-guide .intro{color:#aab3c4;font-size:15px;line-height:1.65}
-.build-guide .guide-tabs{display:flex;align-items:center;gap:8px;margin:15px 0 20px;flex-wrap:wrap}
+.build-guide .guide-tabs{display:grid;grid-template-columns:max-content max-content;justify-content:start;justify-items:start;align-items:center;gap:6px;margin:15px 0 20px}
+.build-guide .guide-tabs .tab{font-size:11.5px;line-height:1.25;padding:7px 8px;white-space:nowrap}
+.build-guide .guide-tabs>a{grid-column:1/-1}
+.build-guide{--diy-gold:#edc374;--diy-gold-soft:#d8bc88;--diy-gold-border:#9b783e;--diy-gold-surface:#302414}
+.build-guide .guide-tabs label[for=diy-assembly-tab]{color:var(--diy-gold);border-color:#59482c}
+#diy-assembly-tab:checked~.guide-sidebar label[for=diy-assembly-tab]{background:var(--diy-gold-surface);border-color:var(--diy-gold-border);color:var(--diy-gold)}
+
+.build-guide:has(>#diy-assembly-tab:checked) .guide-sidebar :is(h1,.eyebrow),
+.build-guide #assembly .card>h3{color:var(--diy-gold)}
+.build-guide #assembly summary,.build-guide #assembly summary::before,.build-guide #assembly a:not(.follow-cta){color:var(--diy-gold-soft)}
+.build-guide #assembly .steps>li:before,.build-guide #assembly .follow-cta{background:var(--diy-gold-surface);color:var(--diy-gold)}
+.build-guide #assembly .follow-cta{border-color:var(--diy-gold-border)}
 .build-guide .tab{cursor:pointer;border:1px solid #2a313d;border-radius:8px;padding:9px 15px;background:#0a0c11;color:#aab3c4;font-weight:600}
 .build-guide .tab:hover{color:#fff}
 .build-guide .spacer{flex:1}
 .build-guide .guide-choice{position:absolute;opacity:0;width:1px;height:1px}
-#diy-print-tab:checked~.guide-sidebar label[for=diy-print-tab],#diy-assembly-tab:checked~.guide-sidebar label[for=diy-assembly-tab]{background:#1a2440;border-color:#7b96ff;color:#dce5ff}
+#diy-print-tab:checked~.guide-sidebar label[for=diy-print-tab]{background:#1a2440;border-color:#7b96ff;color:#dce5ff}
 #diy-print-tab:focus-visible~.guide-sidebar label[for=diy-print-tab],#diy-assembly-tab:focus-visible~.guide-sidebar label[for=diy-assembly-tab]{outline:2px solid #7b96ff;outline-offset:3px}
+#diy-assembly-tab:focus-visible~.guide-sidebar label[for=diy-assembly-tab]{outline-color:var(--diy-gold)}
 .build-guide .guide-view{display:none}
 #diy-print-tab:checked~#printing,#diy-assembly-tab:checked~#assembly{display:grid}
 .build-guide .guide-view{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
