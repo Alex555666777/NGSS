@@ -499,7 +499,7 @@ body[data-sc=twin] #twin{opacity:1;visibility:visible}
 .pr .pms{display:block;margin-top:4px;font-size:15px;color:var(--T)}
 .pr .nt{font-size:14px;color:var(--mu);margin-top:18px;line-height:1.6}
 .pr .nt b{color:var(--ink);font-weight:500}
-.eq-links{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:1px;font:500 13px/1.4 Inter,system-ui,sans-serif}.eq-links a{color:#a9baff;text-underline-offset:3px}.eq-links a:hover,.eq-links a:focus-visible{color:#fff}
+.eq-links{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:1px;font:500 13px/1.4 Inter,system-ui,sans-serif}.eq-links a{color:#a9baff;text-underline-offset:3px}.eq-links a:hover,.eq-links a:focus-visible{color:#fff}.eq-diy-note{grid-column:2/-1;color:var(--mu);font:400 13px/1.4 Inter,system-ui,sans-serif;margin-top:2px}.eq-diy-note a{color:#a9baff;text-underline-offset:3px}.eq-diy-note a:hover,.eq-diy-note a:focus-visible{color:#fff}
 #rsw{display:none!important} #pick button[hidden]{display:none!important}
 #col article[data-k=title] .pick{grid-template-columns:1fr}
 #col article[data-k=title] .pick button{display:grid;grid-template-columns:138px 1fr;grid-template-rows:auto auto;align-content:center;justify-items:start;min-height:92px;padding:9px 20px;text-align:left;column-gap:14px;row-gap:3px}
@@ -1069,8 +1069,9 @@ const safeFx=()=>{const P=[[40,140],[500,140],[40,465],[500,465]];return Object.
 const equipmentLinks={"Small whiteboard, eraser, markers":[["Amazon · 9 × 12 in whiteboard kits","https://www.amazon.com/s?k=9+x+12+dry+erase+board+eraser+markers"]],"SO-101 arm kit for ACT":[["Amazon · SO-101 kit","https://www.amazon.com/dp/B0GS4WQ1TM"],["Seeed Studio · Leader + follower","https://www.seeedstudio.com/SO-101-Assembled-Kit-Pro-p-6691.html"]],"AOC AC310 USB webcam · spring scale":[["Amazon · AOC AC310 4K webcam","https://www.amazon.com/dp/B0FQ57MYVH"],["Eisco · 5 N spring scale","https://www.eiscolabs.com/collections/spring-scales/products/ph0033c"]],"OAK-D Lite depth camera":[["Amazon · OAK-D Lite (auto-focus)","https://www.amazon.com/dp/B09T5FY68V"],["Luxonis · OAK-D Lite","https://shop.luxonis.com/products/oak-d-lite-1"]],"Mac mini":[["Amazon · Mac mini M4","https://www.amazon.com/dp/B0DLBTPDCS"]]};
 const priceUl=h=>h.replace(/<li( class="(\w+)")?>([^<]*)<strong>([\s\S]*?)<\/li>/g,(m,a,c,n,tail)=>{
  const sources=equipmentLinks[n]||[];
+ const diy=n==='SO-101 arm kit for ACT'?'<div class="eq-diy-note">You can 3D-print the parts yourself. <a href="#build-so101" data-equipment-diy>See DIY on slide 18&nbsp;→</a></div>':'';
  const links=sources.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('');
- return `<li${a||''}><i class="pi">${picOf(n)}</i><span>${n}${c==='cpu'?'<em class="lb">Compute</em>':c==='opt'?'<em class="lb">Optional</em>':''}</span><strong>${tail}${links?'<div class="eq-links" aria-label="Where to buy">'+links+'</div>':''}</li>`;
+ return `<li${a||''}><i class="pi">${picOf(n)}</i><span>${n}${c==='cpu'?'<em class="lb">Compute</em>':c==='opt'?'<em class="lb">Optional</em>':''}</span><strong>${tail}${links?'<div class="eq-links" aria-label="Where to buy">'+links+'</div>':''}${diy}</li>`;
 });
 let rk='cup',RB=ROB.cup,K0=1,steps=[],cur=0;
 const lay=document.getElementById('lay'),hero=document.getElementById('hero'),gen=document.getElementById('gen'),fx=document.getElementById('fx'),fxh=document.getElementById('fxh');
@@ -1340,6 +1341,7 @@ document.getElementById('tme').addEventListener('focus',e=>e.target.classList.re
 document.getElementById('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r!=='cup')return;document.getElementById('pick').classList.remove('wait');show(1)});
 document.getElementById('bots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickR(b.dataset.r,1)});
 document.getElementById('wb-board').addEventListener('click',()=>show(steps.findIndex(s=>s.k==='board')));
+document.getElementById('col').addEventListener('click',e=>{if(!e.target.closest('[data-equipment-diy]')||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const i=steps.findIndex(s=>s.k==='build');if(i<0)return;e.preventDefault();show(i);});
 document.getElementById('prev').addEventListener('click',()=>show(cur-1));
 document.getElementById('next').addEventListener('click',()=>show(cur+1));
 const hlK=e=>{const li=e.target.closest&&e.target.closest('.sum li[data-go^="s"]');document.querySelectorAll('#fxh .mk[data-j]').forEach(d=>d.classList.toggle('hl',!!li&&d.dataset.j===li.dataset.go.slice(1)))};
