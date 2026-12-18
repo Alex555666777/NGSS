@@ -576,7 +576,7 @@ body[data-sc=bulletin] .cv,.preparing-ngss-board .cv{visibility:hidden}
   </div>
 </section>
 <style>/* DIY slide uses the same dark surface, spacing and card geometry as page 17. */
-#ngss-build-slide{--diy-base-top:clamp(30px,4.5vw,65px);--diy-top:max(var(--diy-base-top),calc(var(--ngss-contents-top) + var(--ngss-contents-height) + 14px));display:none;position:fixed;inset:0;overflow:auto;background:var(--bg);padding:var(--diy-top) clamp(24px,5vw,80px) 86px;overscroll-behavior:contain}
+#ngss-build-slide{--diy-base-top:clamp(30px,4.5vw,65px);--diy-top:max(var(--diy-base-top),calc(var(--ngss-contents-top) + var(--ngss-contents-height) + 14px));display:none;position:fixed;inset:var(--diy-top) 0 68px;overflow:auto;background:var(--bg);padding:0 clamp(24px,5vw,80px) 12px;scroll-padding-block:8px 12px;overscroll-behavior:contain}
 body[data-sc=build-so101] #ngss-build-slide{display:block}
 body[data-sc=build-so101] .cv{visibility:hidden}
 
@@ -664,7 +664,7 @@ body[data-sc=build-so101] .cv{visibility:hidden}
 @media(max-width:850px){.build-guide .guide-view{grid-template-columns:1fr}.build-guide .guide-tabs .spacer{display:none}}
 @media(max-width:480px){.build-guide .card{padding:14px}.build-guide .printer-card{grid-template-columns:82px 1fr}.build-guide .printer-card img{width:82px;height:76px}.build-guide .file-list{grid-template-columns:1fr}.build-guide .specs{grid-template-columns:1fr 1fr}}
 </style>
-<section id="ngss-build-slide" aria-label="Build your own SO-101"><main class="build-guide">
+<section id="ngss-build-slide" tabindex="0" aria-label="Build your own SO-101"><main class="build-guide">
 <input class="guide-choice" type="radio" name="diy-view" id="diy-print-tab" checked aria-label="Printing instructions">
 <input class="guide-choice" type="radio" name="diy-view" id="diy-assembly-tab" aria-label="Assembly instructions">
 <header class="guide-sidebar"><div><p class="eyebrow">From printed parts to a working robot</p><h1>DIY · Build SO-101</h1><p class="intro">Build the SO-101 from scratch: 3D-print the plastic links, motor holders and gripper, then add the motors and electronics. Once the Leader and Follower are assembled, use Follow Me to calibrate them and start moving the robot.</p></div>
