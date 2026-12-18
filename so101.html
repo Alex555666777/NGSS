@@ -3,7 +3,13 @@
 body[data-sc=build-so101] #ngss-build-slide{display:block}
 body[data-sc=build-so101] .cv{visibility:hidden}
 body[data-sc=build-so101] #ngss-contents{top:12px;right:clamp(16px,5vw,80px)}
-.build-guide{max-width:1220px;margin:auto;color:#b9c2d1;font:14px/1.65 Inter,system-ui,sans-serif}
+.build-guide{max-width:1440px;margin:auto;color:#b9c2d1;font:14px/1.65 Inter,system-ui,sans-serif;display:grid;grid-template-columns:minmax(230px,.29fr) minmax(0,.71fr);grid-template-areas:"intro content" ". credits";gap:16px clamp(24px,4vw,70px);align-items:start}
+.build-guide .guide-sidebar{grid-area:intro;position:sticky;top:10px;align-self:start}
+.build-guide .guide-view{grid-area:content}
+.build-guide .source{grid-area:credits}
+.build-guide .guide-tabs .spacer{display:none}
+.build-guide .guide-tabs>a{flex-basis:100%;margin-top:4px}
+@media(max-width:820px){.build-guide{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "content" "credits";gap:12px}.build-guide .guide-sidebar{position:static}.build-guide .guide-tabs{margin-bottom:4px}}
 .build-guide *{box-sizing:border-box;min-width:0}
 .build-guide h1,.build-guide h2,.build-guide h3,.build-guide h4{margin:0;color:#e9edf4;font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.15;letter-spacing:-.012em;font-weight:600}
 .build-guide h1{font-size:clamp(30px,4.3vw,54px);margin:7px 0 9px}
@@ -20,8 +26,8 @@ body[data-sc=build-so101] #ngss-contents{top:12px;right:clamp(16px,5vw,80px)}
 .build-guide .tab:hover{color:#fff}
 .build-guide .spacer{flex:1}
 .build-guide .guide-choice{position:absolute;opacity:0;width:1px;height:1px}
-#diy-print-tab:checked~.guide-tabs label[for=diy-print-tab],#diy-assembly-tab:checked~.guide-tabs label[for=diy-assembly-tab]{background:#1a2440;border-color:#7b96ff;color:#dce5ff}
-#diy-print-tab:focus-visible~.guide-tabs label[for=diy-print-tab],#diy-assembly-tab:focus-visible~.guide-tabs label[for=diy-assembly-tab]{outline:2px solid #7b96ff;outline-offset:3px}
+#diy-print-tab:checked~.guide-sidebar label[for=diy-print-tab],#diy-assembly-tab:checked~.guide-sidebar label[for=diy-assembly-tab]{background:#1a2440;border-color:#7b96ff;color:#dce5ff}
+#diy-print-tab:focus-visible~.guide-sidebar label[for=diy-print-tab],#diy-assembly-tab:focus-visible~.guide-sidebar label[for=diy-assembly-tab]{outline:2px solid #7b96ff;outline-offset:3px}
 .build-guide .guide-view{display:none}
 #diy-print-tab:checked~#printing,#diy-assembly-tab:checked~#assembly{display:grid}
 .build-guide .guide-view{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
@@ -66,10 +72,10 @@ body[data-sc=build-so101] #ngss-contents{top:12px;right:clamp(16px,5vw,80px)}
 @media(max-width:850px){.build-guide .guide-view{grid-template-columns:1fr}.build-guide .guide-tabs .spacer{display:none}}
 @media(max-width:480px){.build-guide .card{padding:14px}.build-guide .printer-card{grid-template-columns:82px 1fr}.build-guide .printer-card img{width:82px;height:76px}.build-guide .file-list{grid-template-columns:1fr}.build-guide .specs{grid-template-columns:1fr 1fr}}
 </style></head><body><div class="home-link"><a href="./">← NGSS Robotics</a></div><main class="build-guide">
-<div><p class="eyebrow">From printed parts to a working robot</p><h1>DIY · Build SO-101</h1><p class="intro">Build the SO-101 from scratch: 3D-print the plastic links, motor holders and gripper, then add the motors and electronics. Once the Leader and Follower are assembled, use Follow Me to calibrate them and start moving the robot.</p></div>
 <input class="guide-choice" type="radio" name="diy-view" id="diy-print-tab" checked aria-label="Printing instructions">
 <input class="guide-choice" type="radio" name="diy-view" id="diy-assembly-tab" aria-label="Assembly instructions">
-<div class="guide-tabs"><label class="tab" for="diy-print-tab">Printing instructions</label><label class="tab" for="diy-assembly-tab">Assembly instructions</label><span class="spacer"></span></div>
+<header class="guide-sidebar"><div><p class="eyebrow">From printed parts to a working robot</p><h1>DIY · Build SO-101</h1><p class="intro">Build the SO-101 from scratch: 3D-print the plastic links, motor holders and gripper, then add the motors and electronics. Once the Leader and Follower are assembled, use Follow Me to calibrate them and start moving the robot.</p></div>
+<div class="guide-tabs"><label class="tab" for="diy-print-tab">Printing instructions</label><label class="tab" for="diy-assembly-tab">Assembly instructions</label><span class="spacer"></span></div></header>
 <section class="guide-view" id="printing" aria-label="Printing instructions">
 <div class="card"><h3>1. Download the complete print files</h3><p>Start with the two pre-arranged model sets: <b>Leader</b> (the arm you move by hand) and <b>Follower</b> (the arm that copies your movement). If you are building both, download both sets for the printer you will use.</p><p class="small">Choose the layout that matches your printer's build plate. ZIP files contain the STL model; extract them before opening the model in your slicer.</p>
 <details><summary>Choose a printer and download its files</summary><div class="printer-list"><div class="printer-card"><img src="so101/media/printers/ender.webp" alt="Creality Ender-3 family 3D printer"><div><h4>Creality Ender-3 family</h4><p class="small">220 × 220 mm · Ender layout</p><div class="download-row"><a class="dl" href="so101/STL/SO101/Leader/Ender_Leader_SO101.zip" download>Leader · ZIP <span aria-hidden="true">↓</span></a><a class="dl" href="so101/STL/SO101/Follower/Ender_Follower_SO101.zip" download>Follower · ZIP <span aria-hidden="true">↓</span></a></div></div></div><div class="printer-card"><img src="so101/media/printers/prusa.webp" alt="Original Prusa MK4 3D printer"><div><h4>Original Prusa MK4</h4><p class="small">250 × 210 mm · Prusa / UP layout 205 × 250</p><div class="download-row"><a class="dl" href="so101/STL/SO101/Leader/Prusa_Leader_SO101.stl" download>Leader · STL <span aria-hidden="true">↓</span></a><a class="dl" href="so101/STL/SO101/Follower/Prusa_Follower_SO101.stl" download>Follower · STL <span aria-hidden="true">↓</span></a></div></div></div><div class="printer-card"><img src="so101/media/printers/bambu.webp" alt="Bambu Lab A1 mini 3D printer"><div><h4>Bambu Lab A1 mini</h4><p class="small">180 × 180 mm · A1 mini layout</p><div class="download-row"><a class="dl" href="so101/STL/SO101/Leader/BambuLabA1mini_Leader_SO101.stl" download>Leader · STL <span aria-hidden="true">↓</span></a><a class="dl" href="so101/STL/SO101/Follower/BambuLabA1mini_Follower_SO101.stl" download>Follower · STL <span aria-hidden="true">↓</span></a></div></div></div></div></details>
