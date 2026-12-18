@@ -15,7 +15,7 @@
    PICTURE: the kits' line drawings of an arm, a drone and a delivery robot, with arrows, angles and formulas traced on them
    COLOUR and TYPE: near-black ground, drawing blue, one colour per loop stage; Inter Tight + Inter
    LAYOUT: fixed 16:9 canvas, text column left with numbered lessons, drawing right with matching numbered tags */
-:root{color-scheme:dark;--bg:#07080b;--ink:#e9edf4;--mu:#8b94a4;--ln:#1d222b;--ac:#7b96ff;--S:#45d4c4;--T:#b29dff;--A:#ff8f61;--L:#95da70;--P:#5fb6f0;--N:#e48fd0;--k:1}
+:root{color-scheme:dark;--bg:#07080b;--ink:#e9edf4;--mu:#8b94a4;--ln:#1d222b;--ac:#7b96ff;--S:#45d4c4;--T:#b29dff;--A:#ff8f61;--L:#95da70;--P:#5fb6f0;--N:#e48fd0;--k:1;--board-accent:#e5604e}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:20px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
@@ -506,7 +506,7 @@ body[data-sc=twin] #twin{opacity:1;visibility:visible}
 #col article[data-k=title] .wb-cover-task{margin:74px 0 5px;color:var(--mu);font:400 12.5px/16px Inter,system-ui;white-space:nowrap}
 #col article[data-k=title] .wb-cover-task b{color:var(--ink);font-weight:600}
 #col article[data-k=title] .pick{margin-top:0}
-#wb-board{display:block;width:100%;margin-top:38px;padding:10px 12px;border:1px solid #e6e6e6;border-radius:10px;background:#111214;color:#fff;font:600 20px/1.2 "Inter Tight",Inter,sans-serif;cursor:pointer}
+#wb-board{display:block;width:100%;margin-top:86px;padding:10px 12px;border:1px solid var(--board-accent);border-radius:10px;background:#111214;color:var(--board-accent);font:600 20px/1.2 "Inter Tight",Inter,sans-serif;cursor:pointer}
 #wb-board:hover,#wb-board:focus-visible{background:#232426;border-color:#fff}
 #wb-board:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .eqc ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
@@ -547,7 +547,7 @@ body[data-sc=bulletin] .cv{visibility:hidden}
 #ngss-board-slide .ngss-board-inner{max-width:1400px;margin:auto}
 #ngss-board-slide .ngss-board-header{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
 #ngss-board-slide .ngss-board-kicker{font:600 11px Inter,system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin:0 0 7px}
-#ngss-board-slide h2{font-size:clamp(30px,4.8vw,58px);color:var(--ink)}
+#ngss-board-slide h2{font-size:clamp(30px,4.8vw,58px);color:var(--board-accent)}
 #ngss-board-slide .ngss-board-link{font:500 14px Inter,system-ui;color:#b8c7ff;text-underline-offset:4px}
 #ngss-board-frame{display:block;width:100%;height:max(400px,calc(100dvh - 240px));border:1px solid var(--ln);border-radius:14px;background:var(--bg)}
 </style>
