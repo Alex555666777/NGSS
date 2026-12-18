@@ -307,9 +307,9 @@ article[data-k=learn2] .rows b small{font-size:12px;line-height:1.3}
 #stg:empty{opacity:0}
 #gen h2{margin-bottom:10px}
 #gen article[data-k=sum] h2:has(.sum-example-note){width:610px;text-wrap:wrap}
-#gen .sum-lesson-line{white-space:normal}
+#gen .sum-lesson-line{display:block;white-space:nowrap}
 #col article[data-k=sum].on{z-index:7}
-#gen .sum-example-note{display:inline-block;white-space:nowrap;margin-left:.3em;color:#ff5137;font-size:.60em;font-weight:600;letter-spacing:0}
+#gen .sum-example-note{display:block;white-space:nowrap;margin-top:5px;color:#ff5137;font-size:.60em;font-weight:600;letter-spacing:0}
 #gen .lkn{margin-top:8px}
 #col #gen article.on{transform:translateY(calc(-50% + 22px)) scale(var(--ks,1));transform-origin:0 50%}
 :root{--EG:#5fe08a}
@@ -967,7 +967,7 @@ const n=RB.stops.length;
 gen.innerHTML=RB.stops.map((s,i)=>`<article data-k="s${i}" class="${RB.ps[i]}"><p class="kk">${KS.map(k=>`<b class="${k}${k===RB.ps[i]?' on':''}">${KN[k]}</b>`).join('')}</p><p class="ki">${RB.name} · ${i+1} of ${n} · ${s.kick}</p><h2>${s.title}</h2>${egRow(s)}<div class="nr">${s.rows.map((r,j)=>`<div><i>${j+1}</i><p><b>${r[0]}</b><em>${r[1]}</em>${r[2]}</p></div>`).join('')}</div><div class="st">${egStd(s).map(g=>`<div><em class="${g[0].startsWith('Gr 9')?'hs':''}">${g[0]}</em><p><b>${g[1]}</b> · ${g[2]} · ${g[3]}</p></div>`).join('')}</div>${lkf(s)?`<p class="lkn">Links to: ${lkf(s)}</p>`:''}</article>`).join('')+
 `<article data-k="price" class="pr"><h2>${RB.name}</h2><p class="b">${RB.price.sub}<small class="pms">+ one Mac mini, shared by multiple teams</small></p><div class="eqc"><ul>${priceUl(RB.price.ul)}</ul></div><p class="nt"><b>Basic supplies for every project:</b> cardboard, tape, a protractor, a flashlight, a phone and a ruler.</p></article>`+
 `<article data-k="safe"><p class="ki">Before a project starts</p><h2>The essentials.</h2><p class="b">Software, privacy, security and safety: what to confirm with the school/learning institution, and how to lower each risk.</p></article>`+
-`<article data-k="sum"><p class="ki">${RB.name} · Contents</p><h2>${rk==='cup'?'Wiping one board<br><span class="sum-lesson-line">takes eight lessons.<span class="sum-example-note"> (Examples for inspiration only)</span></span>':RB.sumT}</h2><p class="lg">Click a lesson to open it.</p><ol class="sum">${sumRows()}</ol></article>`;
+`<article data-k="sum"><p class="ki">${RB.name} · Contents</p><h2>${rk==='cup'?'<span class="sum-lesson-line">Wiping one board takes eight lessons.</span><span class="sum-example-note">(Examples for inspiration only)</span>':RB.sumT}</h2><p class="lg">Click a lesson to open it.</p><ol class="sum">${sumRows()}</ol></article>`;
 document.querySelector('article[data-k=learn2]').classList.toggle('actoff',!!RB.lrn.off);document.getElementById('wk').textContent=`${RB.name} · what makes it a robot`;
 document.querySelectorAll('#pick button,#bots button,#rsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===rk));
 const W=RB.W;
