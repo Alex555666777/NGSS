@@ -631,7 +631,7 @@ body[data-sc=follow-me] .cv{visibility:hidden}
 .ngss-follow-tasks a[href="#engineering-practice"]{color:#9bcc90;text-decoration-color:#5d8356}
 .ngss-follow-tasks a[href="#equipment"]{color:#90a8c8;text-decoration-color:#516b90}
 .ngss-follow-tasks a:hover,.ngss-follow-tasks a:focus-visible{color:#e9edf4;text-decoration-color:currentColor}
-.ngss-follow-actions{display:grid;flex:none;gap:6px;padding-top:7px;margin-top:auto}.ngss-follow-actions>.ngss-follow-link{display:flex;justify-content:center;width:100%;text-align:center}.ngss-follow-examples{margin:0;text-align:right;color:#a5afbf;font:400 13px/1.5 Inter,system-ui,sans-serif}.ngss-follow-examples b{color:var(--ink);font-weight:600}
+.ngss-follow-actions{display:grid;flex:none;gap:6px;padding-top:7px;margin-top:auto}.ngss-follow-actions>.ngss-follow-link{display:flex;justify-content:center;min-width:0;margin-inline-start:var(--ngss-follow-cta-inset,12.0833%);text-align:center}.ngss-follow-examples{margin:0;text-align:right;color:#a5afbf;font:400 13px/1.5 Inter,system-ui,sans-serif}.ngss-follow-examples b{color:var(--ink);font-weight:600}
 .ngss-follow-link{display:inline-flex;gap:8px;align-items:center;border:1px solid #43583f;border-radius:8px;padding:8px 12px;color:var(--L);background:#151e15;text-decoration:none;font:600 14px/1.4 Inter,system-ui,sans-serif}
 .ngss-follow-link:hover,.ngss-follow-link:focus-visible{color:#e6ffd9;background:#223221;outline:2px solid var(--L);outline-offset:3px}
 @media(max-width:850px){.ngss-follow-inner{align-content:start}.ngss-follow-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"detail" "diagram" "footer";gap:13px}#ngss-follow-title{margin-bottom:12px}.ngss-follow-practice{margin-bottom:10px}.ngss-follow-detail{font-size:13px;padding-top:8px}.ngss-follow-visual{contain:none}.ngss-follow-diagram{max-width:min(100%,600px);flex:none}.ngss-follow-diagram>svg{height:auto}.ngss-follow-actions{margin-top:0}}
@@ -675,6 +675,25 @@ body[data-sc=follow-me] .cv{visibility:hidden}
   </div>
  </div>
 </section>
+<script>
+(()=>{
+ const panel=document.querySelector('#ngss-follow-slide .ngss-follow-visual');
+ const svg=panel?.querySelector('.ngss-follow-diagram>svg');
+ if(!svg)return;
+ // The training station and the table both start at x=87 in the SVG.
+ function alignRunSheet(){
+   const area=panel.getBoundingClientRect(), drawing=svg.getBoundingClientRect();
+   if(!area.width||!drawing.height||!panel.offsetWidth)return;
+   const scale=Math.min(drawing.width/720,drawing.height/406);
+   const edge=drawing.left+(drawing.width-720*scale)/2+87*scale;
+   const inset=Math.max(0,(edge-area.left)*panel.offsetWidth/area.width);
+   panel.style.setProperty('--ngss-follow-cta-inset',inset.toFixed(2)+'px');
+ }
+ if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(alignRunSheet);observer.observe(svg);observer.observe(panel);}
+ else window.addEventListener('resize',alignRunSheet);
+ alignRunSheet();
+})();
+</script>
 <style>/* DIY slide uses the same dark surface, spacing and card geometry as page 17. */
 #ngss-build-slide{--diy-base-top:clamp(30px,4.5vw,65px);--diy-top:max(var(--diy-base-top),calc(var(--ngss-contents-top) + var(--ngss-contents-height) + 14px));display:none;position:fixed;inset:var(--diy-top) 0 68px;overflow:auto;background:var(--bg);padding:0 var(--ngss-content-padding) 12px;scroll-padding-block:8px 12px;overscroll-behavior:contain;scrollbar-width:none}#ngss-build-slide::-webkit-scrollbar{display:none}
 body[data-sc=build-so101] #ngss-build-slide{display:block}
