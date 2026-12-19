@@ -590,12 +590,12 @@ body[data-sc=bulletin] .cv,.preparing-ngss-board .cv{visibility:hidden}
   </div>
 </section>
 <style>
-#ngss-follow-slide{display:none;position:fixed;inset:calc(var(--ngss-contents-top) + var(--ngss-contents-height) + 15px) 0 69px;background:var(--bg);padding:12px var(--ngss-content-padding) 16px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+#ngss-follow-slide{display:none;position:fixed;inset:calc(var(--ngss-contents-top) + var(--ngss-contents-height) + 15px) 0 69px;background:var(--bg);padding:10px var(--ngss-content-padding) 12px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
 #ngss-follow-slide::-webkit-scrollbar{display:none}
 body[data-sc=follow-me] #ngss-follow-slide{display:block}
 body[data-sc=follow-me] .cv{visibility:hidden}
-.ngss-follow-inner{width:100%;max-width:1280px;min-height:100%;margin-inline:auto;display:grid;align-content:center}
-.ngss-follow-practice{color:#a5afbf;font:400 15px/1.45 Inter,system-ui,sans-serif;margin:0 0 18px}
+.ngss-follow-inner{width:100%;max-width:1280px;min-height:100%;margin-inline:auto;display:grid;align-content:safe center}
+.ngss-follow-practice{color:#a5afbf;font:400 15px/1.45 Inter,system-ui,sans-serif;margin:0 0 3px}
 #ngss-follow-title{font-size:clamp(28px,calc(36px * var(--k)),36px);margin:0 0 5px;color:var(--ink)}
 .ngss-follow-panel{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);column-gap:var(--ngss-content-gap);row-gap:2px;align-items:start;grid-template-areas:"detail diagram" "footer footer"}
 .ngss-follow-visual{grid-area:diagram;min-width:0;align-self:stretch;display:flex;flex-direction:column}
@@ -608,7 +608,7 @@ body[data-sc=follow-me] .cv{visibility:hidden}
 .ngss-follow-diagram>svg{display:block;width:100%;height:auto}
 .ngss-follow-tasks{align-self:end;margin:0;color:#a5afbf;font:400 13px/1.5 Inter,system-ui,sans-serif}
 .ngss-follow-tasks b{color:var(--ink);font-weight:600}
-.ngss-follow-detail{grid-area:detail;align-self:stretch;display:flex;flex-direction:column;padding-top:17px;color:#a5afbf;font:400 13px/1.52 Inter,system-ui,sans-serif}
+.ngss-follow-detail{grid-area:detail;align-self:stretch;display:flex;flex-direction:column;padding-top:11px;color:#a5afbf;font:400 13px/1.52 Inter,system-ui,sans-serif}
 .ngss-follow-detail>h3{margin:0 0 9px;font:600 20px/1.25 "Inter Tight",Inter,sans-serif;color:var(--ink)}
 .ngss-follow-detail .fm-workshop-steps{padding-left:1.55em;margin:13px 0 18px}
 .ngss-follow-detail .fm-workshop-steps li+li{margin-top:5px}
@@ -633,7 +633,7 @@ body[data-sc=follow-me] .cv{visibility:hidden}
 .ngss-follow-actions{display:grid;gap:6px;margin-top:-10px}.ngss-follow-actions>.ngss-follow-link{display:flex;justify-content:center;width:100%;text-align:center}.ngss-follow-examples{margin:0;text-align:right;color:#a5afbf;font:400 13px/1.5 Inter,system-ui,sans-serif}.ngss-follow-examples b{color:var(--ink);font-weight:600}
 .ngss-follow-link{display:inline-flex;gap:8px;align-items:center;border:1px solid #43583f;border-radius:8px;padding:8px 12px;color:var(--L);background:#151e15;text-decoration:none;font:600 14px/1.4 Inter,system-ui,sans-serif}
 .ngss-follow-link:hover,.ngss-follow-link:focus-visible{color:#e6ffd9;background:#223221;outline:2px solid var(--L);outline-offset:3px}
-@media(max-width:850px){.ngss-follow-inner{align-content:start}.ngss-follow-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"detail" "diagram" "footer";gap:13px}#ngss-follow-title{margin-bottom:12px}.ngss-follow-detail{font-size:13px}.ngss-follow-diagram{max-width:min(100%,600px);margin-bottom:0;transform:none}.ngss-follow-bottom{grid-template-columns:minmax(0,1fr)}.ngss-follow-tasks{padding-bottom:0}.ngss-follow-actions{margin-top:0}}
+@media(max-width:850px){.ngss-follow-inner{align-content:start}.ngss-follow-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"detail" "diagram" "footer";gap:13px}#ngss-follow-title{margin-bottom:12px}.ngss-follow-practice{margin-bottom:10px}.ngss-follow-detail{font-size:13px;padding-top:8px}.ngss-follow-diagram{max-width:min(100%,600px);margin-bottom:0;transform:none}.ngss-follow-bottom{grid-template-columns:minmax(0,1fr)}.ngss-follow-tasks{padding-bottom:0}.ngss-follow-actions{margin-top:0}}
 @media(max-width:520px){.ngss-follow-compute{grid-template-columns:minmax(0,1fr)}.ngss-card-visual{justify-content:flex-start}}
 </style>
 <section id="ngss-follow-slide" aria-labelledby="ngss-follow-title">
